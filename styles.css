@@ -4,7 +4,8 @@
   --blue-800: #163a96;
   --blue-700: #1d4fbf;
   --blue-500: #3b74e6;
-  --brand: #4e5f9c;
+  --brand: #4D61A3;        /* Simplus Logo Color – PANTONE 7683C */
+  --brand-young: #9ACAF8;  /* Simplus Young Blue – PANTONE 2141C */
   --sky-200: #cfe0fb;
   --sky-100: #e4eefd;
   --sky-50: #f3f7ff;
@@ -37,9 +38,10 @@ body {
   font-size: 16px;
   line-height: 1.6;
   color: var(--ink);
+  /* Nền theo màu thương hiệu: Young Blue #9ACAF8 nhạt dần xuống dưới */
   background:
-    radial-gradient(1200px 600px at 10% 0%, #fff 0%, transparent 60%),
-    linear-gradient(180deg, var(--sky-100) 0%, var(--sky-50) 45%, #eaf1ff 100%);
+    radial-gradient(1200px 600px at 10% 0%, rgba(255,255,255,.55) 0%, transparent 60%),
+    linear-gradient(180deg, var(--brand-young) 0%, #c2dffb 40%, #e1effd 100%);
   min-height: 100vh;
 }
 body.no-scroll { overflow: hidden; }
@@ -207,6 +209,11 @@ a { color: var(--blue-700); }
 .btn--fb svg { fill: currentColor; stroke: none; }
 .btn--ig { --fg: #fff; background: linear-gradient(45deg, #f9a12e, #e1306c 45%, #8a3ab9); color: #fff; flex: 1; }
 .btn--zalo { --bg: #0068ff; --fg: #fff; }
+.btn--tt { --bg: #111; --fg: #fff; flex: 1; }
+.btn--tt svg { fill: currentColor; stroke: none; }
+.tt-channel { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; font-weight: 700; color: #111; text-decoration: none; margin: 4px 0 6px; }
+.tt-channel svg { width: 16px; height: 16px; fill: currentColor; }
+.tt-channel:hover { text-decoration: underline; }
 
 /* ===== Game ===== */
 .game { scroll-margin-top: 90px; }
@@ -295,7 +302,7 @@ a { color: var(--blue-700); }
 .facts dd { margin: 0; font-weight: 600; color: var(--blue-900); }
 
 /* ===== Footer ===== */
-.footer { background: var(--blue-900); color: #fff; text-align: center; padding: 36px 20px; }
+.footer { background: var(--brand); color: #fff; text-align: center; padding: 36px 20px; }
 .footer p { margin: 6px 0 0; }
 
 /* ===== Modal ===== */
@@ -353,6 +360,8 @@ a { color: var(--blue-700); }
 .field-row .field select { padding-left: 46px; padding-right: 34px; background-position: right 12px center; font-size: 14.5px; }
 .field-row .field__icon { left: 14px; }
 @media (max-width: 720px) { .field-row { grid-template-columns: 1fr; } }
+.field__hint { display: none; color: var(--muted); font-size: 12.5px; padding: 3px 0 0 20px; line-height: 1.35; }
+@media (max-width: 520px) { .field__hint { display: block; } }
 .field__error { display: block; color: var(--red-600); font-size: 13px; padding: 4px 0 0 20px; min-height: 0; }
 .form-error { background: #fdecec; color: #9d1f1b; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 14px; font-weight: 600; margin: 0 0 12px; }
 .register__submit { align-self: center; margin-top: 6px; min-width: 240px; }
@@ -361,6 +370,7 @@ a { color: var(--blue-700); }
 .modal__dialog--consent { max-width: 660px; }
 .consent__body { background: #fff; border-radius: var(--radius); padding: 6px 18px; max-height: 44vh; overflow-y: auto; border: 1px solid var(--line); }
 .consent__list { margin: 12px 0; padding-left: 20px; display: grid; gap: 10px; font-size: 15px; color: #2c3758; }
+.consent__privacy { margin: 14px 0 0; padding: 10px 12px; border-radius: 10px; background: var(--sky-50); border-left: 4px solid var(--brand); font-size: 14.5px; color: #2c3758; }
 .tag { display: inline-block; background: var(--sky-100); color: var(--blue-800); font-weight: 700; border-radius: 6px; padding: 0 6px; font-size: .92em; }
 
 .check { display: flex; gap: 12px; align-items: flex-start; margin: 18px 0; cursor: pointer; font-size: 15px; line-height: 1.5; }
@@ -394,17 +404,27 @@ a { color: var(--blue-700); }
 @keyframes spin { to { transform: rotate(360deg); } }
 .result__body p { margin: 0 0 10px; color: #2c3758; font-size: 15px; }
 .share-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 12px 0 6px; }
+.share-row .btn { flex: 1 1 170px; padding-left: 14px; padding-right: 14px; white-space: nowrap; }
+.share-notes { margin: 4px 0 6px; padding-left: 18px; font-size: 14px; color: #2c3758; display: grid; gap: 3px; }
+.share-notes a { color: inherit; }
 .fineprint { font-size: 13px !important; color: var(--muted) !important; }
 
 .claim-steps { counter-reset: c; list-style: none; padding: 0; margin: 0 0 16px; display: grid; gap: 14px; }
-.claim-steps li { counter-increment: c; position: relative; padding: 14px 16px 14px 62px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
-.claim-steps li::before { content: counter(c); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--blue-700); color: #fff; font-weight: 800; display: grid; place-items: center; }
+.claim-steps > li { counter-increment: c; position: relative; padding: 14px 16px 14px 62px; background: #fff; border-radius: var(--radius); border: 1px solid var(--line); }
+.claim-steps > li::before { content: counter(c); position: absolute; left: 16px; top: 14px; width: 32px; height: 32px; border-radius: 50%; background: var(--blue-700); color: #fff; font-weight: 800; display: grid; place-items: center; }
 .claim-steps b { color: var(--blue-900); }
 .claim-steps li > b:first-child { display: block; font-size: 16px; margin-bottom: 2px; }
 .claim-steps p { margin: 0 0 6px; font-size: 14.5px; }
 .prizes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
 .prizes span { text-align: center; border: 1.5px solid var(--gold-300); background: var(--cream); border-radius: var(--radius-sm); padding: 8px 4px; font-size: 13px; font-weight: 600; color: #7a5a14; line-height: 1.3; }
 .prizes small { display: block; font-size: 12px; font-weight: 800; color: var(--red-600); text-transform: uppercase; letter-spacing: .04em; }
+.grand-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 0; }
+.grand-prizes figure { margin: 0; background: #fff; border: 1.5px solid var(--gold-300); border-radius: var(--radius-sm); overflow: hidden; text-align: center; }
+.grand-prizes img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.grand-prizes figcaption { font-size: 13px; font-weight: 800; color: var(--red-600); text-transform: uppercase; letter-spacing: .04em; padding: 6px 4px; }
+.grand-prizes figcaption small { display: block; font-size: 13px; font-weight: 700; color: var(--blue-900); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.grand-prizes--lg { max-width: 560px; margin: 12px auto 8px; gap: 16px; }
+.grand-prizes--lg figcaption { font-size: 15px; padding: 10px 4px; }
 .warn { border: 2px solid var(--gold-500); background: #fff9ea; border-radius: var(--radius); padding: 12px 16px; font-size: 14.5px; color: #5b4510; }
 .warn b { display: block; color: #3d2e07; }
 

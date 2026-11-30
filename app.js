@@ -18,19 +18,56 @@ async function callServer(action, payload, { wait = true } = {}) {
 }
 const useServer = () => !!CONFIG.apiUrl;
 
+/* Ngày hôm nay theo giờ Việt Nam (yyyy-mm-dd) */
+const todayVN = () => new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Ho_Chi_Minh' }).format(new Date());
+
+/* Chế độ demo (không có apiUrl): chia quà ngay trên trình duyệt, cùng thuật toán với server (phanqua.js) */
+const Demo = {
+  used() { return store.get('demoUsed', {}); },
+  avail() {
+    const dayIdx = planDayIndex(GIFT_PLAN.startDate, todayVN(), GIFT_PLAN.daily[PRODUCTS[0].code].length);
+    return computeAvail(GIFT_PLAN.daily, dayIdx, GIFT_PLAN.rollover, this.used(), this.used(), {});
+  },
+};
+
 const API = {
-  /** Gửi form đăng ký. Trả về { ok: true, id } hoặc { ok: false, code: 'DUPLICATE' | 'INVALID' | 'NETWORK' }. */
+  /** Gửi form đăng ký. Trả về { ok: true, id, tier } hoặc { ok: false, code: 'DUPLICATE' | 'DUPLICATE_LINK' | 'INVALID' | 'NETWORK' }. */
   async register(data) {
     if (useServer()) {
       try { return await callServer('register', data); } catch (err) { return { ok: false, code: 'NETWORK' }; }
     }
     const reg = store.get('registry', []);
-    const dup = reg.some((r) => r.zalo === data.zalo || r.email === data.email);
-    if (dup) return { ok: false, code: 'DUPLICATE' };
+    if (reg.some((r) => r.social === normalizeSocial(data.social))) return { ok: false, code: 'DUPLICATE_LINK' };
+    if (reg.some((r) => r.zalo === data.zalo || r.email === data.email)) return { ok: false, code: 'DUPLICATE' };
     const id = 'demo-' + Date.now();
-    reg.push({ id, zalo: data.zalo, email: data.email });
+    reg.push({ id, zalo: data.zalo, email: data.email, social: normalizeSocial(data.social) });
     store.set('registry', reg);
-    return { ok: true, id };
+    return { ok: true, id, tier: tierOf(data.friends, GIFT_PLAN.tiers) };
+  },
+  /** Xin hoạt động cho lượt mới. Server chọn theo hạng bạn bè + số quà còn trong ngày,
+   *  và không lặp lại hoạt động đã gặp. Trả về { ok, activityId }. */
+  async nextRound() {
+    const seen = state.seen || [];
+    const prev = state.activityId ? (ACTIVITIES.find((a) => a.id === state.activityId) || {}).product : null;
+    if (useServer()) {
+      try {
+        const res = await callServer('round', { participantId: state.participantId, seen, prev });
+        if (res && res.ok) return res;
+      } catch (err) { /* mạng lỗi → xem bên dưới */ }
+      return { ok: false };
+    }
+    const g = chooseGift({ products: PRODUCTS, tier: state.tier || 'thap', avail: Demo.avail(), seen, prev, fallback: GIFT_PLAN.fallback });
+    return { ok: true, activityId: ACTIVITIES.find((a) => a.product === g.code).id };
+  },
+  /** Trả lời đúng → server ghi nhận người trúng và trừ quà. Trả về { ok, product } (product = mã sản phẩm được nhận). */
+  async claim(activityId, chosen) {
+    if (useServer()) {
+      try { return await callServer('claim', { participantId: state.participantId, activityId, chosen }); }
+      catch (err) { return { ok: false, code: 'NETWORK' }; }
+    }
+    const code = ACTIVITIES.find((a) => a.id === activityId).product;
+    const used = Demo.used(); used[code] = (used[code] || 0) + 1; store.set('demoUsed', used);
+    return { ok: true, product: code };
   },
   /** Ghi nhận người dùng đã tick đồng ý điều khoản. Đưa vào hàng đợi, gửi gộp cùng lượt chơi. */
   async logConsent(participantId) {
@@ -57,17 +94,6 @@ const API = {
       });
       if (entry.correct) EventQueue.flush();
     }
-    return { ok: true };
-  },
-  /** Xin 1 suất hoạt động hiếm (#4, #10). Server đếm TỔNG toàn bộ người chơi, tối đa 2 lần mỗi hoạt động. */
-  async claimRareActivity(activityId) {
-    if (useServer()) {
-      try { return await callServer('claimRare', { activityId }); } catch (err) { return { ok: false }; }
-    }
-    const used = store.get('rareUsed', {});
-    if ((used[activityId] || 0) >= 2) return { ok: false };
-    used[activityId] = (used[activityId] || 0) + 1;
-    store.set('rareUsed', used);
     return { ok: true };
   },
 };
@@ -117,7 +143,7 @@ const store = {
 if (new URLSearchParams(location.search).has('reset')) store.clear();
 
 // stage: 'new' → 'registered' → 'playing' → 'won'
-const state = Object.assign({ stage: 'new', participantId: null, attempt: 0, activityId: null, wonProduct: null }, store.get('state', {}));
+const state = Object.assign({ stage: 'new', participantId: null, tier: null, attempt: 0, activityId: null, seen: [], wonProduct: null }, store.get('state', {}));
 const save = () => store.set('state', state);
 
 /* ---------- 3. TIỆN ÍCH GIAO DIỆN ---------- */
@@ -208,9 +234,16 @@ const validators = {
   province: (v) => v ? '' : 'Vui lòng chọn Tỉnh/Thành phố.',
   ward: (v) => v ? '' : 'Vui lòng chọn Phường/Xã.',
   street: (v) => v.trim().length >= 3 ? '' : 'Vui lòng nhập số nhà, tên đường.',
-  social: (v) => /^(https?:\/\/)?([\w-]+\.)?(facebook\.com|fb\.com|fb\.me|instagram\.com)\/\S+/i.test(v.trim()) ? '' : 'Vui lòng nhập link Facebook hoặc Instagram hợp lệ.',
+  social: (v) => /^(https?:\/\/)?([\w-]+\.)?(facebook\.com|fb\.com|fb\.me|instagram\.com|tiktok\.com)\/\S+/i.test(v.trim()) ? '' : 'Vui lòng nhập link Facebook, Instagram hoặc TikTok hợp lệ.',
+  friends: (v) => /^\d[\d.,\s]*$/.test(v.trim()) && Number(v.replace(/\D/g, '')) <= 100000000 ? '' : 'Vui lòng nhập số bạn bè/người theo dõi (chỉ nhập số).',
 };
 const form = $('#form-register');
+// Màn hình hẹp: dùng chữ gợi ý ngắn trong ô, câu đầy đủ hiện ngay dưới ô
+const shortPh = () => $$('[data-short]', form).forEach((i) => {
+  i.dataset.long = i.dataset.long || i.placeholder;
+  i.placeholder = matchMedia('(max-width: 520px)').matches ? i.dataset.short : i.dataset.long;
+});
+shortPh(); addEventListener('resize', shortPh);
 
 function checkField(input) {
   const msg = validators[input.name](input.value);
@@ -261,6 +294,7 @@ form.addEventListener('submit', async (e) => {
     province: (ADDR.find((p) => p.n === d.province) || {}).f || d.province,
     address: `${d.street.trim()}, ${d.ward}, ${(ADDR.find((p) => p.n === d.province) || {}).f || d.province}`,
     social,
+    friends: Number(d.friends.replace(/\D/g, '')),
   };
 
   const btn = form.querySelector('[type=submit]');
@@ -272,6 +306,7 @@ form.addEventListener('submit', async (e) => {
     if (!res.ok) {
       errBox.textContent = {
         DUPLICATE: 'Thông tin này đã được sử dụng để tham gia. Mỗi người chỉ được tham gia một lần.',
+        DUPLICATE_LINK: 'Link Facebook/Instagram/TikTok này đã được dùng để tham gia. Mỗi tài khoản chỉ được tham gia một lần.',
         INVALID: 'Thông tin chưa hợp lệ, vui lòng kiểm tra lại các ô đã điền.',
         NETWORK: 'Chưa kết nối được tới hệ thống. Vui lòng kiểm tra mạng và bấm Đăng ký lại.',
         BUSY: 'Hệ thống đang có nhiều người đăng ký cùng lúc. Vui lòng đợi vài giây rồi bấm Đăng ký lại.',
@@ -281,6 +316,8 @@ form.addEventListener('submit', async (e) => {
     }
     state.stage = 'registered';
     state.participantId = res.id;
+    state.tier = res.tier || tierOf(data.friends, GIFT_PLAN.tiers);
+    state.seen = [];
     state.name = data.name;
     save();
     openModal('modal-consent');
@@ -316,7 +353,7 @@ function renderProducts() {
     b.setAttribute('aria-checked', 'false');
     b.dataset.code = p.code;
     b.innerHTML = `<img src="sanpham-${p.code}.jpg" alt="" loading="lazy">
-      <span><span class="product__name">${p.name}</span><span class="product__code">${p.code}</span></span>
+      <span><span class="product__name">${p.name}</span><span class="product__code">${p.sku}</span></span>
       <span class="product__radio" aria-hidden="true"></span>`;
     b.addEventListener('click', () => selectProduct(p.code));
     list.appendChild(b);
@@ -328,15 +365,16 @@ function selectProduct(code) {
   $('#btn-answer').disabled = false;
 }
 
+/* Hoạt động do server chọn (theo hạng bạn bè, số quà còn trong ngày, không lặp hoạt động đã gặp).
+   Mạng lỗi → thử lại vài lần rồi báo người chơi. */
 async function pickActivity() {
-  const prev = state.activityId;
-  if (Math.random() < CONFIG.rareChance) {
-    const rare = ACTIVITIES.filter((a) => a.rare && a.id !== prev);
-    const cand = rare[Math.floor(Math.random() * rare.length)];
-    if (cand && (await API.claimRareActivity(cand.id)).ok) return cand;
+  for (let i = 0; i < 3; i++) {
+    const res = await API.nextRound();
+    const act = res.ok && ACTIVITIES.find((a) => a.id === Number(res.activityId));
+    if (act) return act;
+    await new Promise((r) => setTimeout(r, 1200 * (i + 1)));
   }
-  const normal = ACTIVITIES.filter((a) => !a.rare && a.id !== prev);
-  return normal[Math.floor(Math.random() * normal.length)];
+  return null;
 }
 
 /* Vòng quay may mắn: hoạt động được chọn trước (giữ đúng giới hạn hoạt động hiếm),
@@ -425,7 +463,12 @@ function spinWheel(act) {
 
 async function newRound() {
   const act = await pickActivity();
+  if (!act) {
+    toast('Chưa kết nối được tới hệ thống. Vui lòng kiểm tra mạng rồi tải lại trang.', 8000);
+    return;
+  }
   state.activityId = act.id;
+  state.seen = Array.from(new Set([...(state.seen || []), act.product]));
   state.attempt += 1;
   save();
   await spinWheel(act);
@@ -451,8 +494,18 @@ $('#btn-answer').addEventListener('click', async () => {
   const correct = selected === act.product;
   await API.logAttempt({ participantId: state.participantId, attempt: state.attempt, activityId: act.id, chosen: selected, correct });
   if (correct) {
+    const btn = $('#btn-answer');
+    btn.disabled = true;
+    const res = await API.claim(act.id, selected);
+    if (!res.ok) {
+      btn.disabled = false;
+      toast(res.code === 'NETWORK'
+        ? 'Chưa kết nối được tới hệ thống. Vui lòng kiểm tra mạng rồi bấm lại.'
+        : 'Có lỗi xảy ra, vui lòng bấm lại.', 7000);
+      return;
+    }
     state.stage = 'won';
-    state.wonProduct = act.product;
+    state.wonProduct = res.product || act.product;
     save();
     fillProductText();
     renderStage();
@@ -511,7 +564,7 @@ function openClaim() {
              của máy với ảnh đính kèm sẵn → chọn Instagram. Trên máy tính, hiện mã QR
              để chuyển sang điện thoại.                                             */
 function captionFor(kind, platform) {
-  const tag = platform === 'instagram' ? CONFIG.igTag : CONFIG.fbTag;
+  const tag = platform === 'instagram' ? CONFIG.igTag : platform === 'tiktok' ? CONFIG.ttTag : CONFIG.fbTag;
   // Facebook đã tự điền #SimplusYoungTet → caption chỉ cần hashtag còn lại, tránh bị lặp
   const hashtags = platform === 'facebook'
     ? CONFIG.hashtags.split(' ').filter((h) => h !== FB_AUTO_HASHTAG).join(' ')
@@ -631,16 +684,25 @@ function prepareShareFile(kind) {
 }
 const canShareFile = (file) => !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
 
-// Mở ứng dụng Instagram (không phải trang web)
-function instagramAppUrl() {
-  if (/Android/i.test(navigator.userAgent)) {
-    return 'intent://instagram.com/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end';
-  }
-  return 'instagram://camera';
-}
+/* Instagram & TikTok: website không đăng bài thay được → điện thoại: bảng chia sẻ của máy (ảnh đính kèm sẵn);
+   máy tính: mã QR mở ảnh trên điện thoại. */
+const APPS = {
+  instagram: {
+    label: 'Instagram', tag: () => CONFIG.igTag,
+    appUrl: () => (/Android/i.test(navigator.userAgent)
+      ? 'intent://instagram.com/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end'
+      : 'instagram://camera'),
+  },
+  tiktok: {
+    label: 'TikTok', tag: () => CONFIG.ttTag,
+    appUrl: () => (/Android/i.test(navigator.userAgent)
+      ? 'intent://www.tiktok.com/#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2Fupload;end'
+      : 'snssdk1233://'),
+  },
+};
 
-function igSheetMobile(text, { shareFile = null, download: dl = null, openApp = false, copied }) {
-  $('#ig-title').textContent = 'Chia sẻ lên Instagram';
+function appSheetMobile(app, text, { shareFile = null, download: dl = null, openApp = false, copied }) {
+  $('#ig-title').textContent = 'Chia sẻ lên ' + app.label;
   $('#ig-desktop').hidden = true;
   $('#ig-mobile').hidden = false;
   $('#ig-mobile-text').innerHTML = text;
@@ -648,35 +710,40 @@ function igSheetMobile(text, { shareFile = null, download: dl = null, openApp = 
   $('#ig-download').hidden = !dl;
   if (dl) $('#ig-download').onclick = dl;
   $('#ig-share-now').hidden = !shareFile;
+  $('#ig-share-now').textContent = 'Chia sẻ ảnh lên ' + app.label;
   $('#ig-share-now').onclick = shareFile ? () => {
     navigator.share({ files: [shareFile] })
-      .then(() => { $('#sheet-ig').hidden = true; toast('Nhớ dán caption đã sao chép vào bài đăng Instagram nhé!', 6000); })
+      .then(() => { $('#sheet-ig').hidden = true; toast(`Nhớ dán caption đã sao chép vào bài đăng ${app.label} nhé!`, 6000); })
       .catch(() => {});
   } : null;
   $('#ig-open-app').hidden = !openApp;
-  $('#ig-open-app').href = instagramAppUrl();
+  $('#ig-open-app').textContent = 'Mở ' + app.label;
+  $('#ig-open-app').href = app.appUrl();
   $('#ig-ok').hidden = !!(shareFile || openApp);
   openSheet('sheet-ig');
 }
 
-function shareInstagram(kind) {
-  API.logAttempt({ participantId: state.participantId, attempt: state.attempt, shareClicked: 'instagram' });
-  const caption = captionFor(kind, 'instagram');
+function shareApp(kind, platform) {
+  const app = APPS[platform];
+  API.logAttempt({ participantId: state.participantId, attempt: state.attempt, shareClicked: platform });
+  const caption = captionFor(kind, platform);
   const entry = prepareShareFile(kind);
+  $('#ig-tag').textContent = app.tag();
+  $('#ig-desktop-app').textContent = app.label;
+  $$('.js-app-name').forEach((el) => { el.textContent = app.label; });
+  const pickText = `Bấm nút bên dưới, rồi chọn biểu tượng <b>${app.label}</b> trong bảng chia sẻ. Ảnh kết quả sẽ được đính kèm sẵn.`;
 
   if (isMobile) {
-    // Gọi bảng chia sẻ NGAY (không chờ gì trước đó), chỉ gửi ảnh: Instagram bỏ qua chữ đi kèm
+    // Gọi bảng chia sẻ NGAY (không chờ gì trước đó), chỉ gửi ảnh: Instagram/TikTok bỏ qua chữ đi kèm
     if (canShareFile(entry.file)) {
       const copying = copyText(caption);
       navigator.share({ files: [entry.file] })
         .then(async () => toast((await copying)
-          ? 'Caption đã được sao chép – dán vào bài đăng Instagram nhé!'
-          : 'Nhớ thêm hashtag và tag @simplusvietnam vào bài đăng nhé!', 6000))
+          ? `Caption đã được sao chép – dán vào bài đăng ${app.label} nhé!`
+          : `Nhớ thêm hashtag và tag ${app.tag()} vào bài đăng nhé!`, 6000))
         .catch(async (err) => {
           if (err.name === 'AbortError') return; // người chơi tự đóng bảng chia sẻ
-          // Trình duyệt chặn → cho bấm lại 1 lần nữa trong bảng hướng dẫn
-          igSheetMobile('Bấm nút bên dưới, rồi chọn biểu tượng <b>Instagram</b> trong bảng chia sẻ. Ảnh kết quả sẽ được đính kèm sẵn.',
-            { shareFile: entry.file, copied: await copying });
+          appSheetMobile(app, pickText, { shareFile: entry.file, copied: await copying });
         });
       return;
     }
@@ -684,14 +751,10 @@ function shareInstagram(kind) {
     (async () => {
       const copied = await copyText(caption);
       const file = entry.file || (await entry.promise);
-      if (canShareFile(file)) {
-        igSheetMobile('Bấm nút bên dưới, rồi chọn biểu tượng <b>Instagram</b> trong bảng chia sẻ. Ảnh kết quả sẽ được đính kèm sẵn.',
-          { shareFile: file, copied });
-        return;
-      }
+      if (canShareFile(file)) { appSheetMobile(app, pickText, { shareFile: file, copied }); return; }
       if (file) download(file, fileName(kind));
-      igSheetMobile('Trình duyệt này không gửi ảnh thẳng sang Instagram được nên ảnh kết quả <b>đã được lưu về máy</b>. '
-        + 'Bấm <b>Mở Instagram</b>, chọn dấu <b>+</b> và chọn ảnh vừa lưu.<br><small>Mẹo: mở website bằng Chrome hoặc Safari để chia sẻ nhanh hơn.</small>',
+      appSheetMobile(app, `Trình duyệt này không gửi ảnh thẳng sang ${app.label} được nên ảnh kết quả <b>đã được lưu về máy</b>. `
+        + `Bấm <b>Mở ${app.label}</b>, chọn dấu <b>+</b> và chọn ảnh vừa lưu.<br><small>Mẹo: mở website bằng Chrome hoặc Safari để chia sẻ nhanh hơn.</small>`,
         { openApp: true, copied, download: file ? () => download(file, fileName(kind)) : null });
     })();
     return;
@@ -701,7 +764,7 @@ function shareInstagram(kind) {
   (async () => {
     const copied = await copyText(caption);
     const imgUrl = SHARE.abs(SHARE.poster(kind, state.wonProduct));
-    $('#ig-title').textContent = 'Đăng lên Instagram từ điện thoại';
+    $('#ig-title').textContent = `Đăng lên ${app.label} từ điện thoại`;
     $('#ig-desktop').hidden = false;
     $('#ig-mobile').hidden = true;
     $('#ig-share-now').hidden = true;
@@ -717,7 +780,7 @@ function shareInstagram(kind) {
 }
 
 $$('[data-share]').forEach((b) => b.addEventListener('click', () => {
-  if (b.dataset.share === 'facebook') shareFacebook(b.dataset.kind); else shareInstagram(b.dataset.kind);
+  if (b.dataset.share === 'facebook') shareFacebook(b.dataset.kind); else shareApp(b.dataset.kind, b.dataset.share);
 }));
 $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
   const kind = b.dataset.download;

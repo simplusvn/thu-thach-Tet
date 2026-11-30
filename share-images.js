@@ -117,7 +117,7 @@ async function renderCorrectImage(product) {
     fitText(ctx, line2, 700, 42, 800, '"Be Vietnam Pro"'); ctx.fillText(line2, 512, 542);
   }
   ctx.font = '700 26px "Be Vietnam Pro"';
-  ctx.fillText(product.code, 512, 578);
+  ctx.fillText(product.sku, 512, 578);
 
   // 4) Dòng hướng dẫn
   ctx.fillStyle = '#2347a8';
@@ -203,7 +203,7 @@ async function renderOgImage(kind, product, posterSrc) {
     lines.forEach((l) => { ctx.fillText(l, x0, y); y += 48; });
     ctx.fillStyle = '#5b6687';
     ctx.font = '700 24px "Be Vietnam Pro"';
-    ctx.fillText(product.code + ' · miễn phí từ Simplus', x0, y);
+    ctx.fillText(product.sku + ' · miễn phí từ Simplus', x0, y);
     y += 30;
   } else {
     ctx.fillStyle = '#0e2a73';
