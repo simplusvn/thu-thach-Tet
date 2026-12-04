@@ -8,7 +8,7 @@
   <meta name="description" content="Chơi thử thách Tết cùng Simplus: chọn đúng sản phẩm cho hoạt động Tết để nhận quà miễn phí. #SimplusYoungTet #SimplusTetTre">
   <meta property="og:title" content="Tết Trẻ Hay Tết Xưa – Vẫn Là Tết Nhà">
   <meta property="og:description" content="Tham gia đều được quà. Chọn đúng sản phẩm Simplus cho hoạt động Tết để nhận quà miễn phí.">
-  <meta property="og:image" content="banner.jpg">
+  <meta property="og:image" content="banner-tet.jpg">
   <link rel="icon" href="logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -31,7 +31,7 @@
 
 <!-- ============ HERO BANNER ============ -->
 <section class="hero">
-  <img src="banner.jpg" alt="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia và quà giá trị cho bài viết có tương tác cao." width="2073" height="758">
+  <img src="banner-tet.jpg" alt="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia khi hoàn thành đủ các bước, cùng 6 giải đặc biệt." width="2400" height="1200">
 </section>
 
 <main class="container">
@@ -75,12 +75,13 @@
       <div class="game__grid">
         <!-- Vòng quay: hiện ở chỗ của thẻ hoạt động, quay xong thì biến mất và hiện hoạt động -->
         <div class="spin" id="spin" hidden>
-          <span class="badge">Lượt chơi mới</span>
-          <h3 class="spin__title">Chọn 1 hoạt động ngày Tết cùng Simplus nha</h3>
-          <div class="wheel">
-            <span class="wheel__pointer" aria-hidden="true"></span>
-            <svg class="wheel__disc" id="wheel-disc" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
-            <button class="wheel__hub" id="btn-spin" type="button">QUAY</button>
+          <div class="spin__stage">
+            <img class="spin__bg" src="vongquay-bg.jpg" alt="Chờ xem bạn sẽ cần hoàn thành hoạt động nào vào ngày Tết" width="1200" height="1200">
+            <div class="wheel">
+              <svg class="wheel__disc" id="wheel-disc" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
+              <button class="wheel__hub" id="btn-spin" type="button">QUAY</button>
+            </div>
+            <img class="wheel__pin" src="vongquay-kim.png" alt="" aria-hidden="true">
           </div>
           <p class="wheel__hint" id="wheel-hint" aria-live="polite">Bấm <b>QUAY</b> để vòng quay chọn hoạt động cho bạn</p>
         </div>
@@ -162,14 +163,14 @@
         <h2 class="section-title">Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà<br><span class="guide__tagline">Chọn đúng trợ thủ, rinh quà miễn phí!</span></h2>
         <p>Tết ai cũng mong, nhưng chuẩn bị Tết thì không ít người ngại. Dọn nhà, lau bàn thờ, nấu cỗ… bao việc dồn về cuối năm khiến nhiều người dần bỏ qua những việc Tết – truyền thống mà ông bà, cha mẹ vẫn gìn giữ bao đời.</p>
         <p>Simplus tin rằng giữ nét đẹp ấy không cần phải vất vả. Với Tết Trẻ, bạn vẫn cùng gia đình dọn nhà, nấu cỗ, sắm sửa – chỉ là nhẹ nhàng hơn, vì đã có trợ thủ Simplus san sẻ. Bởi suy cho cùng, Tết được gắn kết, sum họp cùng “Nhà” mới là Tết.</p>
-        <p class="guide__highlight">Tết này, để Simplus lo việc nhà, bạn chỉ việc “trẻ” thôi! Chỉ với vài bước đơn giản, bạn có cơ hội nhận ngay một sản phẩm gia dụng Simplus <b>hoàn toàn miễn phí</b>, cùng cơ hội săn <b>3 giải thưởng lớn</b> dành cho những bài review được yêu thích nhất.</p>
+        <p class="guide__highlight">Tết này, để Simplus lo việc nhà, bạn chỉ việc “trẻ” thôi! Chỉ với vài bước đơn giản, bạn có cơ hội nhận ngay một sản phẩm gia dụng Simplus <b>hoàn toàn miễn phí</b>, cùng cơ hội săn <b>6 giải đặc biệt</b> dành cho những bài review được yêu thích nhất.</p>
       </header>
 
       <dl class="info-grid">
         <div><dt>Thời gian diễn ra</dt><dd>26/12/2026 – 22/01/2027</dd></div>
         <div><dt>Hashtag chương trình</dt><dd>#SimplusYoungTet #SimplusTetTre</dd></div>
         <div><dt>Kênh chia sẻ hợp lệ</dt><dd>Facebook, Instagram hoặc TikTok cá nhân, bài đăng ở chế độ Công khai</dd></div>
-        <div><dt>Tag Simplus</dt><dd>@Simplus_VN (Facebook), @simplusvietnam (Instagram), @simplus.vn (TikTok)</dd></div>
+        <div><dt>Tag Simplus</dt><dd><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram), <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok)</dd></div>
       </dl>
 
       <ol class="guide-steps">
@@ -225,7 +226,7 @@
           <h4>4.1. Đăng ảnh kết quả lên mạng xã hội</h4>
           <ul>
             <li>Bấm nút <b>Chia sẻ lên Facebook</b>, <b>Chia sẻ lên Instagram</b> hoặc <b>Chia sẻ lên TikTok</b> ngay trên màn hình. Ảnh kết quả sẽ được đính kèm.</li>
-            <li>Bài đăng phải để chế độ Công khai, có đủ hashtag #SimplusYoungTet #SimplusTetTre và tag @Simplus_VN (Facebook), @simplusvietnam (Instagram) hoặc @simplus.vn (TikTok).</li>
+            <li>Bài đăng phải để chế độ Công khai, có đủ hashtag #SimplusYoungTet #SimplusTetTre và tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram) hoặc <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok).</li>
             <li>Đăng trên đúng tài khoản bạn đã khai báo ở Bước 1.</li>
           </ul>
           <p class="note">Nếu ảnh không tự đính kèm khi chia sẻ, bạn hãy chụp màn hình kết quả và đăng lên trang cá nhân.</p>
@@ -241,18 +242,18 @@
           <ul>
             <li>Chế độ Công khai</li>
             <li>Có hashtag #SimplusYoungTet #SimplusTetTre</li>
-            <li>Tag @Simplus_VN (Facebook), @simplusvietnam (Instagram) hoặc @simplus.vn (TikTok)</li>
+            <li>Tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram) hoặc <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok)</li>
           </ul>
           <p class="note note--warn"><b>Quan trọng:</b> Nếu sau 10 ngày bạn chưa đăng review, Simplus sẽ liên hệ nhắc qua Zalo. Nếu vẫn không có bài review, Simplus có quyền thu hồi sản phẩm tại địa chỉ đã giao.</p>
         </li>
       </ol>
 
       <section class="guide-block prize-block">
-        <h3>Cơ hội săn 3 giải thưởng lớn</h3>
+        <h3>Cơ hội săn 6 giải đặc biệt</h3>
         <p>Bài review hợp lệ ở Bước 5 sẽ tự động tham gia cuộc đua “Review nhận quà giá trị”. 3 bài có tương tác cao nhất trên <b>Facebook &amp; Instagram</b> sẽ nhận được các giải thưởng giá trị. Đồng thời, 3 bài có tương tác cao nhất trên <b>TikTok</b> cũng nhận được các sản phẩm tương tự.</p>
         <div class="grand-prizes grand-prizes--lg">
-          <figure><img src="giai-top-1.jpg" alt="Giải Top 1: Máy pha cà phê Simplus" loading="lazy"><figcaption>Top 1<small>Máy pha cà phê</small></figcaption></figure>
-          <figure><img src="giai-top-2-3.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
+          <figure><span class="prize-qty" aria-label="2 giải">x2</span><img src="giai-top-1-noi-chien.jpg" alt="Giải Top 1: Nồi chiên không dầu Simplus" loading="lazy"><figcaption>Top 1<small>Nồi chiên không dầu</small></figcaption></figure>
+          <figure><span class="prize-qty" aria-label="4 giải">x4</span><img src="giai-top-2-3-may-xay.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
         </div>
         <p class="muted">Thời điểm chốt tương tác: <b>01/02/2027</b></p>
       </section>
@@ -278,7 +279,7 @@
         <details><summary>Bấm chia sẻ nhưng ảnh không hiện thì làm sao?</summary><p>Hãy chụp màn hình kết quả trên website và đăng thủ công lên trang cá nhân, kèm hashtag và tag Simplus.</p></details>
         <details><summary>Tài khoản Facebook/Instagram/TikTok của tôi đang để riêng tư có được không?</summary><p>Không. Bài đăng phải để chế độ Công khai để BTC xác minh.</p></details>
         <details><summary>Bao lâu thì tôi nhận được quà?</summary><p>Sau khi BTC xác nhận qua Zalo, sản phẩm sẽ được giao trong khoảng [X ngày làm việc].</p></details>
-        <details><summary>Tôi cần liên hệ BTC ở đâu?</summary><p>Zalo BTC: <b class="js-zalo">[Số Zalo BTC]</b> – Fanpage: Simplus Việt Nam (@Simplus_VN).</p></details>
+        <details><summary>Tôi cần liên hệ BTC ở đâu?</summary><p>Zalo BTC: <b class="js-zalo">[Số Zalo BTC]</b> – Fanpage: Simplus Việt Nam (<a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>).</p></details>
       </section>
     </div>
   </section>
@@ -424,11 +425,11 @@
         <ol class="claim-steps">
           <li>
             <b>Chia sẻ ảnh kết quả</b>
-            <p>Caption được sao chép sẵn, cần có <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span> và tag Simplus. Để chế độ <b>Công khai</b> rồi bấm Đăng.</p>
+            <p>Bạn tự viết caption và hashtag theo cách của mình, nhớ tag Simplus và để bài ở chế độ <b>Công khai</b> rồi bấm Đăng.</p>
             <ul class="share-notes">
-              <li><b>Facebook:</b> nút Facebook mở thẳng bài đăng có sẵn ảnh kết quả và #SimplusYoungTet. Dán caption để thêm #SimplusTetTre, tag <b>@Simplus_VN</b> và chuyển bài sang chế độ <b>Công khai</b>.</li>
-              <li><b>Instagram:</b> mở bảng chia sẻ của điện thoại với ảnh đính kèm, chọn Instagram, tag <b>@simplusvietnam</b>.</li>
-              <li><b>TikTok:</b> mở bảng chia sẻ của điện thoại với ảnh đính kèm, chọn TikTok, tag <a href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><b>@simplus.vn</b></a>.</li>
+              <li><b>Facebook:</b> nút Facebook mở thẳng bài đăng có sẵn ảnh kết quả và hashtag #SimplusYoungTet. Tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b> và chuyển bài sang chế độ <b>Công khai</b>.</li>
+              <li><b>Instagram:</b> ảnh kết quả được lưu về máy và Instagram mở ra ngay, bạn đăng ảnh và tag <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b>.</li>
+              <li><b>TikTok:</b> ảnh kết quả được lưu về máy và TikTok mở ra ngay, bạn đăng ảnh và tag <b><a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a></b>.</li>
             </ul>
             <div class="share-row">
               <button class="btn btn--fb" data-share="facebook" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
@@ -452,8 +453,8 @@
             <p>Sau khi nhận hàng, đăng một bài review ngắn ở chế độ Công khai, kèm hashtag và tag như trên.</p>
             <p>3 bài có tương tác cao nhất trên <b>Facebook &amp; Instagram</b> sẽ nhận được các giải thưởng giá trị. Đồng thời, 3 bài có tương tác cao nhất trên <b>TikTok</b> cũng nhận được các sản phẩm tương tự.</p>
             <div class="grand-prizes">
-              <figure><img src="giai-top-1.jpg" alt="Giải Top 1: Máy pha cà phê Simplus" loading="lazy"><figcaption>Top 1<small>Máy pha cà phê</small></figcaption></figure>
-              <figure><img src="giai-top-2-3.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
+              <figure><span class="prize-qty" aria-label="2 giải">x2</span><img src="giai-top-1-noi-chien.jpg" alt="Giải Top 1: Nồi chiên không dầu Simplus" loading="lazy"><figcaption>Top 1<small>Nồi chiên không dầu</small></figcaption></figure>
+              <figure><span class="prize-qty" aria-label="4 giải">x4</span><img src="giai-top-2-3-may-xay.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
             </div>
           </li>
         </ol>
@@ -474,7 +475,7 @@
       <div class="result__body">
         <h2 class="modal__title" id="wrong-title">Câu trả lời chưa chính xác</h2>
         <p class="lead-sm">Chia sẻ hình ảnh lên kênh cá nhân để có cơ hội thử lại lần nữa nhé!</p>
-        <p>Đăng ảnh ở chế độ Công khai trên Facebook/Instagram/TikTok kèm <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span> và tag <b>@Simplus_VN</b> (Facebook), <b>@simplusvietnam</b> (Instagram) hoặc <a href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><b>@simplus.vn</b></a> (TikTok).</p>
+        <p>Đăng ảnh ở chế độ Công khai trên Facebook/Instagram/TikTok kèm <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span> và tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b> (Facebook), <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b> (Instagram) hoặc <a href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><b>@simplus.vn</b></a> (TikTok).</p>
         <div class="share-row">
           <button class="btn btn--fb" data-share="facebook" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
           <button class="btn btn--ig" data-share="instagram" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Chia sẻ lên Instagram</button>
@@ -501,42 +502,18 @@
     <h2 class="modal__title" id="fb-title">Hoàn tất bài đăng trên Facebook</h2>
     <ol class="sheet-steps">
       <li id="fb-step-img">Ảnh kết quả đã được sao chép. Bấm vào ô nội dung trong cửa sổ Facebook và nhấn <b>Ctrl+V</b> để dán ảnh vào bài.</li>
-      <li id="fb-step-caption">Bấm <b>Sao chép caption</b> bên dưới, rồi dán vào ô nội dung (có đủ 2 hashtag và tag @Simplus_VN).</li>
+      <li id="fb-step-caption">Viết caption và hashtag của riêng bạn, nhớ tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>.</li>
       <li>Đổi quyền riêng tư (nút <b>Chỉ mình tôi / Bạn bè</b> dưới tên bạn) thành <b>Công khai</b>, rồi bấm <b>Đăng</b>.</li>
     </ol>
     <div class="sheet-actions">
-      <button class="btn btn--ghost" id="fb-recopy">Sao chép caption</button>
       <button class="btn btn--primary" data-close>Tôi đã đăng xong</button>
     </div>
     <p class="fineprint" id="fb-popup-note">Không thấy cửa sổ Facebook? Hãy cho phép trình duyệt mở cửa sổ bật lên (pop-up) rồi bấm chia sẻ lại.</p>
   </div>
 </div>
 
-<!-- Instagram trên máy tính: chuyển sang điện thoại -->
-<div class="modal modal--top" id="sheet-ig" role="dialog" aria-modal="true" aria-labelledby="ig-title" hidden>
-  <div class="modal__dialog modal__dialog--sheet">
-    <button class="modal__close" data-close aria-label="Đóng">×</button>
-    <h2 class="modal__title" id="ig-title">Đăng lên Instagram từ điện thoại</h2>
-    <div id="ig-desktop">
-      <p><span id="ig-desktop-app">Instagram</span> chỉ cho đăng ảnh từ ứng dụng trên điện thoại. Quét mã bên dưới bằng camera điện thoại để mở ảnh kết quả, lưu ảnh rồi đăng lên <span class="js-app-name">Instagram</span>.</p>
-      <div class="qr" id="ig-qr" aria-label="Mã QR mở ảnh kết quả"></div>
-    </div>
-    <div id="ig-mobile" hidden>
-      <p id="ig-mobile-text"></p>
-    </div>
-    <p><span id="ig-copied">Caption có hashtag và tag <span id="ig-tag">@simplusvietnam</span> <b>đã được sao chép</b>. </span>Nhớ để bài đăng ở chế độ <b>Công khai</b>.</p>
-    <div class="sheet-actions">
-      <button class="btn btn--ghost" id="ig-download">Tải ảnh về máy này</button>
-      <button class="btn btn--primary" id="ig-share-now" hidden>Chia sẻ ảnh lên Instagram</button>
-      <a class="btn btn--primary" id="ig-open-app" href="https://www.instagram.com/" hidden>Mở Instagram</a>
-      <button class="btn btn--primary" id="ig-ok" data-close>Đã hiểu</button>
-    </div>
-  </div>
-</div>
-
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js" defer></script>
 <script src="config.js"></script>
 <script src="diachi.js"></script>
 <script src="phanqua.js"></script>

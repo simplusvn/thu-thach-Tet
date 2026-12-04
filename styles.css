@@ -159,15 +159,18 @@ a { color: var(--blue-700); }
 
 /* ===== Vòng quay may mắn ===== */
 /* Nằm đúng chỗ thẻ hoạt động (cột trái của game), cùng khung trắng như thẻ hoạt động */
-.spin { background: #fff; border-radius: var(--radius-lg); padding: 22px 18px 26px; box-shadow: var(--shadow); text-align: center; position: sticky; top: 84px; }
+.spin { background: #fff; border-radius: var(--radius-lg); padding: 0 0 20px; box-shadow: var(--shadow); text-align: center; position: sticky; top: 84px; overflow: hidden; }
+/* Vòng quay theo hình thiết kế: ảnh nền (tiêu đề, khung đèn, chân đế) + đĩa quay vẽ bằng SVG nằm đúng vào lòng vòng quay */
+.spin__stage { position: relative; }
+.spin__bg { display: block; width: 100%; height: auto; }
+.wheel__pin { position: absolute; left: 45.94%; top: 23.13%; width: 8.13%; height: auto; z-index: 3; pointer-events: none; filter: drop-shadow(0 2px 2px rgba(0,0,0,.18)); }
 .spin.is-leaving { animation: spinOut .35s ease forwards; }
 @keyframes spinOut { to { opacity: 0; transform: scale(.94); } }
 .spin__title { font-family: var(--font-round); font-weight: 800; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.25; color: var(--blue-900); margin: 10px 0 22px; }
 .products.is-locked { opacity: .5; pointer-events: none; filter: grayscale(.3); }
-.wheel { position: relative; width: min(340px, 78vw); aspect-ratio: 1; margin: 0 auto; }
+.wheel { position: absolute; left: 26.1%; top: 30.4%; width: 47.75%; aspect-ratio: 1; margin: 0; }
 .wheel__disc {
   width: 100%; height: 100%; display: block; border-radius: 50%;
-  box-shadow: 0 0 0 8px var(--gold-500), 0 0 0 12px #fff, var(--shadow);
   transition: transform 5s cubic-bezier(.12, .7, .12, 1);
 }
 .wheel__pointer {
@@ -176,17 +179,18 @@ a { color: var(--blue-700); }
   border-top: 30px solid var(--red-600); filter: drop-shadow(0 3px 3px rgba(0,0,0,.25));
 }
 .wheel__hub {
-  position: absolute; inset: 0; margin: auto; width: 27%; aspect-ratio: 1; border-radius: 50%;
-  border: 5px solid #fff; background: var(--blue-700); color: #fff; font-family: var(--font-round);
-  font-weight: 800; font-size: clamp(15px, 3.6vw, 19px); letter-spacing: .04em; cursor: pointer;
-  box-shadow: 0 6px 16px rgba(14,42,115,.4); transition: transform .15s, background .15s;
+  position: absolute; inset: 0; margin: auto; width: 30%; aspect-ratio: 1; border-radius: 50%; padding: 0;
+  border: 3px solid #fff3cf; color: #0e2a73; font-family: var(--font-round);
+  background: radial-gradient(circle at 35% 30%, #fff1c2 0%, #f6c75a 45%, #d99a22 100%);
+  font-weight: 800; font-size: clamp(11px, 1.7vw, 16px); letter-spacing: .04em; cursor: pointer;
+  box-shadow: 0 4px 12px rgba(120,70,0,.45), inset 0 -3px 6px rgba(150,90,0,.35); transition: transform .15s, filter .15s;
 }
-.wheel__hub:hover:not(:disabled) { transform: scale(1.06); background: var(--blue-800); }
-.wheel__hub:disabled { cursor: default; background: var(--blue-500); }
+.wheel__hub:hover:not(:disabled) { transform: scale(1.06); }
+.wheel__hub:disabled { cursor: default; filter: saturate(.75) brightness(.97); }
 .wheel__hub:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 3px; }
 .wheel.is-ready .wheel__hub { animation: hubPulse 1.4s ease-in-out infinite; }
 @keyframes hubPulse { 50% { box-shadow: 0 0 0 10px rgba(29,79,191,.18), 0 6px 16px rgba(14,42,115,.4); } }
-.wheel__hint { margin: 22px 0 0; color: var(--muted); font-size: 15px; }
+.wheel__hint { margin: 14px 16px 0; color: var(--muted); font-size: 15px; }
 
 /* ===== Buttons ===== */
 .btn {
@@ -419,10 +423,20 @@ a { color: var(--blue-700); }
 .prizes span { text-align: center; border: 1.5px solid var(--gold-300); background: var(--cream); border-radius: var(--radius-sm); padding: 8px 4px; font-size: 13px; font-weight: 600; color: #7a5a14; line-height: 1.3; }
 .prizes small { display: block; font-size: 12px; font-weight: 800; color: var(--red-600); text-transform: uppercase; letter-spacing: .04em; }
 .grand-prizes { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 8px 0 0; }
-.grand-prizes figure { margin: 0; background: #fff; border: 1.5px solid var(--gold-300); border-radius: var(--radius-sm); overflow: hidden; text-align: center; }
+.grand-prizes figure { position: relative; margin: 0; background: #fff; border: 1.5px solid var(--gold-300); border-radius: var(--radius-sm); overflow: hidden; text-align: center; }
 .grand-prizes img { width: 100%; aspect-ratio: 1; object-fit: cover; }
 .grand-prizes figcaption { font-size: 13px; font-weight: 800; color: var(--red-600); text-transform: uppercase; letter-spacing: .04em; padding: 6px 4px; }
 .grand-prizes figcaption small { display: block; font-size: 13px; font-weight: 700; color: var(--blue-900); text-transform: none; letter-spacing: 0; margin-top: 2px; }
+.prize-qty {
+  position: absolute; top: 8px; right: 8px; z-index: 1; min-width: 40px; padding: 6px 9px 7px; border-radius: 8px;
+  background: linear-gradient(180deg, #e53935, #b71c1c); color: #fff3c4; border: 2px solid #f4c542;
+  font-family: var(--font-round); font-weight: 800; font-size: 17px; line-height: 1; text-align: center;
+  box-shadow: 0 3px 8px rgba(120,0,0,.3);
+}
+.prize-qty::before { content: ''; position: absolute; left: 50%; top: -9px; width: 2px; height: 8px; background: #f4c542; transform: translateX(-50%); }
+.grand-prizes--lg .prize-qty { font-size: 21px; top: 12px; right: 12px; padding: 7px 11px 8px; }
+.tag-link { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 2px; }
+.tag-link:hover { color: var(--blue-700); }
 .grand-prizes--lg { max-width: 560px; margin: 12px auto 8px; gap: 16px; }
 .grand-prizes--lg figcaption { font-size: 15px; padding: 10px 4px; }
 .warn { border: 2px solid var(--gold-500); background: #fff9ea; border-radius: var(--radius); padding: 12px 16px; font-size: 14.5px; color: #5b4510; }

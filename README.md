@@ -11,5 +11,5 @@ Website tĩnh (HTML/CSS/JS), đăng trên GitHub Pages: https://simplusvn.github
 - `apps-script/` – code máy chủ Google Apps Script + hướng dẫn cập nhật file quản lý data
 
 ## Ảnh theo sản phẩm (mã trong config.js)
-`sanpham-<mã>.jpg` · `ketqua-<mã>.jpg` · `og-hd-<mã>.jpg` · `chiase-hd-<mã>.html` · `hoatdong-01..10.jpg` · `giai-top-1.jpg`, `giai-top-2-3.jpg`
+`sanpham-<mã>.jpg` · `ketqua-<mã>.jpg` · `og-hd-<mã>.jpg` · `chiase-hd-<mã>.html` · `hoatdong-01..10.jpg` · `giai-top-1-noi-chien.jpg`, `giai-top-2-3-may-xay.jpg` · `banner-tet.jpg` · `vongquay-bg.jpg` + `vongquay-kim.png` (vòng quay)
 Khi team design gửi ảnh mới: giữ đúng tên file rồi tải đè lên.

@@ -353,7 +353,7 @@ function renderProducts() {
     b.setAttribute('aria-checked', 'false');
     b.dataset.code = p.code;
     b.innerHTML = `<img src="sanpham-${p.code}.jpg" alt="" loading="lazy">
-      <span><span class="product__name">${p.name}</span><span class="product__code">${p.sku}</span></span>
+      <span><span class="product__name">${p.name}</span></span>
       <span class="product__radio" aria-hidden="true"></span>`;
     b.addEventListener('click', () => selectProduct(p.code));
     list.appendChild(b);
@@ -379,36 +379,18 @@ async function pickActivity() {
 
 /* Vòng quay may mắn: hoạt động được chọn trước (giữ đúng giới hạn hoạt động hiếm),
    vòng quay chỉ quay tới đúng ô đó. Người chơi bấm QUAY, vòng dừng, rồi mới hiện hoạt động. */
-const WHEEL_COLORS = [
-  ['#1d4fbf', '#fff'], ['#fff6e6', '#0e2a73'], ['#3b74e6', '#fff'], ['#f2d595', '#0e2a73'], ['#163a96', '#fff'],
-  ['#fff6e6', '#0e2a73'], ['#1d4fbf', '#fff'], ['#f2d595', '#0e2a73'], ['#3b74e6', '#fff'], ['#fff6e6', '#0e2a73'],
-];
+/* Đĩa quay theo hình thiết kế: các ô xanh/trắng xen kẽ, không chữ (hoạt động hiện ra sau khi quay xong) */
+const WHEEL_COLORS = ['#4a95e8', '#eef3fb'];
 let wheelTurn = 0;
-function wheelLines(name) {
-  const words = name.split(' ');
-  if (name.length <= 14) return [name];
-  let best = 1, diff = Infinity;
-  for (let i = 1; i < words.length; i++) {
-    const d = Math.abs(words.slice(0, i).join(' ').length - words.slice(i).join(' ').length);
-    if (d < diff) { diff = d; best = i; }
-  }
-  return [words.slice(0, best).join(' '), words.slice(best).join(' ')];
-}
 function buildWheel() {
-  const n = ACTIVITIES.length, step = 360 / n, R = 156;
+  const n = ACTIVITIES.length, step = 360 / n, R = 160;
   const pt = (deg, r) => { const a = (deg - 90) * Math.PI / 180; return [r * Math.cos(a), r * Math.sin(a)]; };
-  let svg = '';
+  let svg = '<defs><radialGradient id="wheel-shade" r="0.5"><stop offset="0.78" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#0e2a73" stop-opacity="0.16"/></radialGradient></defs>';
   ACTIVITIES.forEach((a, i) => {
     const [x1, y1] = pt(i * step, R), [x2, y2] = pt((i + 1) * step, R);
-    const [bg, fg] = WHEEL_COLORS[i % WHEEL_COLORS.length];
-    const mid = i * step + step / 2;
-    const lines = wheelLines(a.name);
-    const tspans = lines.map((l, k) => `<tspan x="0" dy="${k === 0 ? (lines.length === 1 ? 4 : -2) : 12}">${l}</tspan>`).join('');
-    svg += `<path d="M0 0L${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${bg}" stroke="#fff" stroke-width="1.5"/>`;
-    // Chữ chạy dọc theo bán kính, từ tâm ra mép
-    svg += `<g transform="rotate(${mid - 90}) translate(98 0)${mid > 180 ? ' rotate(180)' : ''}"><text text-anchor="middle" fill="${fg}" font-size="10.5" font-weight="700" font-family="Be Vietnam Pro, sans-serif">${tspans}</text></g>`;
+    svg += `<path d="M0 0L${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${WHEEL_COLORS[i % 2]}"/>`;
   });
-  for (let i = 0; i < n; i++) { const [x, y] = pt(i * step, R - 5); svg += `<circle cx="${x.toFixed(2)}" cy="${y.toFixed(2)}" r="3.2" fill="#e2ac3f"/>`; }
+  svg += `<circle r="${R}" fill="url(#wheel-shade)"/>`;
   $('#wheel-disc').innerHTML = svg;
 }
 
@@ -599,7 +581,7 @@ function download(blob, filename) {
 const fileName = (kind) => (kind === 'correct' ? 'simplus-tet-ket-qua.jpg' : 'simplus-tet-thu-lai.jpg');
 
 /* Facebook chỉ cho điền sẵn đúng 1 hashtag → tự điền #SimplusYoungTet.
-   Hashtag thứ 2 và tag @Simplus_VN nằm trong caption đã sao chép để người chơi dán. */
+   Người chơi tự viết caption, hashtag và tag Simplus. */
 const FB_AUTO_HASHTAG = '#SimplusYoungTet';
 function facebookShareUrl(kind) {
   const href = encodeURIComponent(SHARE.abs(SHARE.page(SHARE.slug(kind, state.wonProduct))));
@@ -644,11 +626,7 @@ async function shareFacebook(kind) {
       ? window.open(url, '_blank')
       : window.open(url, 'fb-share', `width=${w},height=${h},left=${(screen.width - w) / 2},top=${(screen.height - h) / 2}`);
     if (!win) location.href = url; // trình duyệt chặn cửa sổ mới → mở ngay trong tab này
-    const copied = await copyText(captionFor(kind, 'facebook'));
-    $('#fb-step-img').innerHTML = 'Facebook đã mở sẵn bài đăng có <b>ảnh kết quả</b> của bạn.';
-    $('#fb-step-caption').innerHTML = copied
-      ? 'Bấm vào ô nội dung và <b>dán</b> caption đã được sao chép sẵn (có #SimplusTetTre và tag @Simplus_VN; #SimplusYoungTet đã có sẵn trong bài).'
-      : 'Bấm <b>Sao chép caption</b> bên dưới rồi dán vào ô nội dung (có #SimplusTetTre và tag @Simplus_VN; #SimplusYoungTet đã có sẵn trong bài).';
+    $('#fb-step-img').innerHTML = 'Facebook đã mở sẵn bài đăng có <b>ảnh kết quả</b> và hashtag #SimplusYoungTet.';
     $('#fb-popup-note').hidden = true;
     openSheet('sheet-fb');
     return;
@@ -662,7 +640,6 @@ async function shareFacebook(kind) {
   $('#fb-step-img').innerHTML = imgCopied
     ? 'Ảnh kết quả <b>đã được sao chép</b>. Bấm vào ô nội dung trong cửa sổ Facebook và nhấn <b>Ctrl+V</b> để dán ảnh vào bài.'
     : 'Ảnh kết quả đã được tải về máy. Trong cửa sổ Facebook, bấm biểu tượng <b>Ảnh/video</b> và chọn file <b>' + fileName(kind) + '</b>.';
-  $('#fb-step-caption').innerHTML = 'Bấm <b>Sao chép caption</b> bên dưới, rồi dán tiếp vào bài (có #SimplusTetTre và tag @Simplus_VN; #SimplusYoungTet đã có sẵn trong bài).';
   $('#fb-popup-note').hidden = !!win;
   openSheet('sheet-fb');
 }
@@ -684,99 +661,22 @@ function prepareShareFile(kind) {
 }
 const canShareFile = (file) => !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
 
-/* Instagram & TikTok: website không đăng bài thay được → điện thoại: bảng chia sẻ của máy (ảnh đính kèm sẵn);
-   máy tính: mã QR mở ảnh trên điện thoại. */
+/* Instagram & TikTok: website không đăng bài thay được → bấm nút là mở thẳng Instagram/TikTok
+   (điện thoại: ứng dụng; máy tính: trang web), đồng thời lưu ảnh kết quả về máy để người chơi đăng. */
 const APPS = {
-  instagram: {
-    label: 'Instagram', tag: () => CONFIG.igTag,
-    appUrl: () => (/Android/i.test(navigator.userAgent)
-      ? 'intent://instagram.com/#Intent;scheme=https;package=com.instagram.android;S.browser_fallback_url=https%3A%2F%2Fwww.instagram.com%2F;end'
-      : 'instagram://camera'),
-  },
-  tiktok: {
-    label: 'TikTok', tag: () => CONFIG.ttTag,
-    appUrl: () => (/Android/i.test(navigator.userAgent)
-      ? 'intent://www.tiktok.com/#Intent;scheme=https;package=com.zhiliaoapp.musically;S.browser_fallback_url=https%3A%2F%2Fwww.tiktok.com%2Fupload;end'
-      : 'snssdk1233://'),
-  },
+  instagram: { label: 'Instagram', url: 'https://www.instagram.com/', tag: () => CONFIG.igTag },
+  tiktok:    { label: 'TikTok',    url: 'https://www.tiktok.com/',    tag: () => CONFIG.ttTag },
 };
-
-function appSheetMobile(app, text, { shareFile = null, download: dl = null, openApp = false, copied }) {
-  $('#ig-title').textContent = 'Chia sẻ lên ' + app.label;
-  $('#ig-desktop').hidden = true;
-  $('#ig-mobile').hidden = false;
-  $('#ig-mobile-text').innerHTML = text;
-  $('#ig-copied').hidden = !copied;
-  $('#ig-download').hidden = !dl;
-  if (dl) $('#ig-download').onclick = dl;
-  $('#ig-share-now').hidden = !shareFile;
-  $('#ig-share-now').textContent = 'Chia sẻ ảnh lên ' + app.label;
-  $('#ig-share-now').onclick = shareFile ? () => {
-    navigator.share({ files: [shareFile] })
-      .then(() => { $('#sheet-ig').hidden = true; toast(`Nhớ dán caption đã sao chép vào bài đăng ${app.label} nhé!`, 6000); })
-      .catch(() => {});
-  } : null;
-  $('#ig-open-app').hidden = !openApp;
-  $('#ig-open-app').textContent = 'Mở ' + app.label;
-  $('#ig-open-app').href = app.appUrl();
-  $('#ig-ok').hidden = !!(shareFile || openApp);
-  openSheet('sheet-ig');
-}
-
 function shareApp(kind, platform) {
   const app = APPS[platform];
   API.logAttempt({ participantId: state.participantId, attempt: state.attempt, shareClicked: platform });
-  const caption = captionFor(kind, platform);
   const entry = prepareShareFile(kind);
-  $('#ig-tag').textContent = app.tag();
-  $('#ig-desktop-app').textContent = app.label;
-  $$('.js-app-name').forEach((el) => { el.textContent = app.label; });
-  const pickText = `Bấm nút bên dưới, rồi chọn biểu tượng <b>${app.label}</b> trong bảng chia sẻ. Ảnh kết quả sẽ được đính kèm sẵn.`;
-
-  if (isMobile) {
-    // Gọi bảng chia sẻ NGAY (không chờ gì trước đó), chỉ gửi ảnh: Instagram/TikTok bỏ qua chữ đi kèm
-    if (canShareFile(entry.file)) {
-      const copying = copyText(caption);
-      navigator.share({ files: [entry.file] })
-        .then(async () => toast((await copying)
-          ? `Caption đã được sao chép – dán vào bài đăng ${app.label} nhé!`
-          : `Nhớ thêm hashtag và tag ${app.tag()} vào bài đăng nhé!`, 6000))
-        .catch(async (err) => {
-          if (err.name === 'AbortError') return; // người chơi tự đóng bảng chia sẻ
-          appSheetMobile(app, pickText, { shareFile: entry.file, copied: await copying });
-        });
-      return;
-    }
-    // Ảnh chưa tải xong hoặc trình duyệt không hỗ trợ (vd. trình duyệt trong Zalo/Messenger/Facebook)
-    (async () => {
-      const copied = await copyText(caption);
-      const file = entry.file || (await entry.promise);
-      if (canShareFile(file)) { appSheetMobile(app, pickText, { shareFile: file, copied }); return; }
-      if (file) download(file, fileName(kind));
-      appSheetMobile(app, `Trình duyệt này không gửi ảnh thẳng sang ${app.label} được nên ảnh kết quả <b>đã được lưu về máy</b>. `
-        + `Bấm <b>Mở ${app.label}</b>, chọn dấu <b>+</b> và chọn ảnh vừa lưu.<br><small>Mẹo: mở website bằng Chrome hoặc Safari để chia sẻ nhanh hơn.</small>`,
-        { openApp: true, copied, download: file ? () => download(file, fileName(kind)) : null });
-    })();
-    return;
-  }
-
-  // Máy tính: mã QR để đăng từ điện thoại
-  (async () => {
-    const copied = await copyText(caption);
-    const imgUrl = SHARE.abs(SHARE.poster(kind, state.wonProduct));
-    $('#ig-title').textContent = `Đăng lên ${app.label} từ điện thoại`;
-    $('#ig-desktop').hidden = false;
-    $('#ig-mobile').hidden = true;
-    $('#ig-share-now').hidden = true;
-    $('#ig-open-app').hidden = true;
-    $('#ig-ok').hidden = false;
-    $('#ig-qr').innerHTML = '';
-    if (window.QRCode) new QRCode($('#ig-qr'), { text: imgUrl, width: 180, height: 180, colorDark: '#0e2a73' });
-    $('#ig-copied').hidden = !copied;
-    $('#ig-download').hidden = false;
-    $('#ig-download').onclick = async () => download(entry.file || (await getShareBlob(kind)), fileName(kind));
-    openSheet('sheet-ig');
-  })();
+  // Lưu ảnh trước (ảnh đã được chuẩn bị sẵn khi popup mở), rồi mở kênh ngay trong cùng lượt bấm
+  if (entry.file) download(entry.file, fileName(kind));
+  const win = window.open(app.url, '_blank');
+  if (!entry.file) entry.promise.then((f) => f && download(f, fileName(kind)));
+  if (!win) setTimeout(() => { location.href = app.url; }, 600);
+  toast(`Ảnh kết quả đã được lưu về máy. Đăng ảnh lên ${app.label} ở chế độ Công khai và tag ${app.tag()} nhé!`, 7000);
 }
 
 $$('[data-share]').forEach((b) => b.addEventListener('click', () => {
@@ -786,10 +686,6 @@ $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
   const kind = b.dataset.download;
   download(await getShareBlob(kind), fileName(kind));
 }));
-$('#fb-recopy').addEventListener('click', async () => {
-  const kind = $('#modal-wrong').hidden ? 'correct' : 'wrong';
-  if (await copyText(captionFor(kind, 'facebook'))) toast('Đã sao chép caption – dán vào bài đăng (Ctrl+V).');
-});
 
 /* ---------- 10. KHỞI TẠO ---------- */
 function renderStage() {

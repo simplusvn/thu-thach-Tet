@@ -18,6 +18,8 @@ const CONFIG = {
   igTag: '@simplusvietnam',
   ttTag: '@simplus.vn',
   tiktokUrl: 'https://www.tiktok.com/@simplus.vn',
+  fbUrl: 'https://www.facebook.com/simplusvn.official',
+  igUrl: 'https://www.instagram.com/simplusvietnam/',
   hashtags: '#SimplusYoungTet #SimplusTetTre',
 };
 
@@ -75,7 +77,7 @@ const GIFT_PLAN = {
 };
 
 const productOf = (code) => PRODUCTS.find((p) => p.code === code);
-const productLabel = (p) => `${p.name} ${p.sku}`;
+const productLabel = (p) => p.name; // website chỉ hiện tên sản phẩm (không hiện mã SKU)
 const pad2 = (n) => String(n).padStart(2, '0');
 
 /* Đường dẫn ảnh/trang chia sẻ (được tạo sẵn bằng tools/generate-share.html) */
