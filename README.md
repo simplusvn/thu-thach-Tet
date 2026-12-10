@@ -1,6 +1,6 @@
 # Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà
 
-Website tĩnh (HTML/CSS/JS), đăng trên GitHub Pages: https://simplusvn.github.io/thu-thach-Tet/
+Website tĩnh (HTML/CSS/JS), đăng trên GitHub Pages: https://simplus-thuthach-tettre.com/
 
 ## Các file chính
 - `index.html` – 3 tab + các popup (đăng ký, cam kết, kết quả đúng/sai, chia sẻ)
