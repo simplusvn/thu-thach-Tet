@@ -180,14 +180,15 @@ async function renderOgImage(kind, product, posterSrc) {
   y += 74;
 
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  // Tên chiến dịch: cùng font + cùng cỡ chữ cho 2 dòng, giống tiêu đề trên website
   ctx.fillStyle = '#163a96';
-  fitText(ctx, 'Tết Trẻ Hay Tết Xưa', maxW, 56, 'italic 600', '"Playfair Display"');
+  fitText(ctx, 'Tết Trẻ Hay Tết Xưa', maxW, 48, '800', '"Be Vietnam Pro"');
+  const titleSize = parseFloat(ctx.font.match(/(\d+(?:\.\d+)?)px/)[1]);
   ctx.fillText('Tết Trẻ Hay Tết Xưa', x0, y);
-  y += 42;
+  y += Math.round(titleSize * 1.15);
   ctx.fillStyle = '#0e2a73';
-  ctx.font = '700 30px "Playfair Display"';
   ctx.fillText('Vẫn Là Tết Nhà', x0, y);
-  y += 30;
+  y += 24;
   ctx.fillStyle = '#e2ac3f'; ctx.fillRect(x0, y, 90, 4);
   y += 58;
 
