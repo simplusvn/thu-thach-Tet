@@ -86,8 +86,8 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const SHARE = {
   slug: (kind, code) => (kind === 'correct' ? code : 'thu-lai'),
   poster: (kind, code) => (kind === 'correct' ? `ketqua-${code}.jpg` : 'poster-wrong.jpg'),
-  // Tên có "hd": ảnh xem trước độ phân giải cao. Đổi tên để Facebook lấy ảnh mới thay vì ảnh cũ đã lưu.
-  og: (slug) => `og-hd-${slug}.jpg`,
-  page: (slug) => `chiase-hd-${slug}.html`,
+  // Ảnh xem trước độ phân giải cao. Đổi tên (hd → tet, 12/2026) để Facebook đọc lại trang trên domain mới thay vì kết quả cũ đã lưu.
+  og: (slug) => `og-tet-${slug}.jpg`,
+  page: (slug) => `chiase-tet-${slug}.html`,
   abs: (path) => CONFIG.siteUrl.replace(/\/$/, '') + '/' + path,
 };
