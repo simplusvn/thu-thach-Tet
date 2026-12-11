@@ -12,7 +12,7 @@
   <link rel="icon" href="logo-icon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Montserrat:ital,wght@0,600;0,700;0,800;1,700;1,800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;1,600&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -47,11 +47,12 @@
       <div class="intro__body">
         <p class="eyebrow">#SimplusYoungTet · #SimplusTetTre</p>
         <h1 class="display">Tết Trẻ Hay Tết Xưa<br><span>Vẫn Là Tết Nhà</span></h1>
-        <p class="lead">Mỗi hoạt động Tết đều có một “trợ thủ” Simplus. Chọn đúng sản phẩm để có cơ hội nhận ngay sản phẩm đó <strong>hoàn toàn miễn phí</strong>.</p>
+        <p class="lead">Thích Tết vì được về nhà, nhưng ngại Tết vì bao việc phải chuẩn bị? Nhiều người trẻ tìm đến các dịch vụ để san sẻ bớt việc nhà, trong khi ba mẹ vẫn giữ nếp tự tay chuẩn bị từng thứ đón Tết.</p>
+        <p class="lead">Với mong muốn vừa giữ được nét truyền thống ngày Tết của mỗi gia đình, vừa bớt đi phần vất vả, Simplus mang đến <strong>“Thử thách Tết trẻ”</strong>, cơ hội để bạn rinh về những “trợ thủ” gia dụng và chăm sóc cá nhân, giúp việc nấu nướng, dọn dẹp ngày Tết nhanh gọn hơn, cho cả nhà thêm thời gian sum vầy.</p>
 
         <ol class="mini-steps">
           <li><span>1</span><div><b>Đăng ký</b><small>Điền thông tin nhận quà</small></div></li>
-          <li><span>2</span><div><b>Chơi thử thách</b><small>Chọn sản phẩm phù hợp hoạt động Tết</small></div></li>
+          <li><span>2</span><div><b>Tham gia thử thách</b><small>Chọn sản phẩm phù hợp với từng hoạt động Tết</small></div></li>
           <li><span>3</span><div><b>Chia sẻ &amp; nhận quà</b><small>Đăng ảnh kết quả, Simplus gửi quà tận nhà</small></div></li>
         </ol>
 
@@ -81,7 +82,7 @@
               <svg class="wheel__disc" id="wheel-disc" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
               <button class="wheel__hub" id="btn-spin" type="button">QUAY</button>
             </div>
-            <img class="wheel__pin" src="vongquay-kim.png" alt="" aria-hidden="true">
+            <img class="wheel__pin" src="vongquay-kim.png" alt="" aria-hidden="true" width="166" height="182">
           </div>
           <p class="wheel__hint" id="wheel-hint" aria-live="polite">Bấm <b>QUAY</b> để vòng quay chọn hoạt động cho bạn</p>
         </div>
@@ -115,12 +116,13 @@
     <!-- Video KOL + kênh Simplus + đối tác -->
     <div class="extras">
       <div class="extras__video">
+        <p class="extras__caption">Hạnh Vi đã tham gia thử thách Tết trẻ cùng Simplus</p>
         <video id="kol-video" src="kol-video.mp4" poster="kol-poster.jpg" controls playsinline preload="none"
                aria-label="Video chương trình Tết Trẻ cùng Simplus"></video>
       </div>
       <div class="extras__side">
         <section class="card follow">
-          <h2 class="extras__title">Theo dõi Simplus để cập nhật nhanh thông tin về chương trình</h2>
+          <h2 class="extras__title">Theo dõi Simplus để cập nhật nhanh<br>thông tin về chương trình</h2>
           <div class="follow__list">
             <a class="social social--fb" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">
               <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8.2h2.8l.4-3.2h-3.2V8.5c0-.9.3-1.6 1.6-1.6h1.7V4.1c-.3 0-1.3-.1-2.5-.1-2.5 0-4.2 1.5-4.2 4.3v2.4H7.3v3.2h2.8V22h3.4z"/></svg>
@@ -139,14 +141,19 @@
         <section class="card partners">
           <h2 class="extras__title">Cơ hội nhận quà từ các thương hiệu lớn</h2>
           <div class="partners__list">
+            <a class="partner" href="https://www.facebook.com/CoupleTX" target="_blank" rel="noopener">
+              <img src="doitac-coupletx.jpg" alt="" width="64" height="64">
+              <span><b>CoupleTX</b><small>Xem thêm tại Fanpage</small></span>
+              <span class="partner__go" aria-hidden="true">→</span>
+            </a>
             <a class="partner" href="https://www.facebook.com/share/p/19qrPUg3yD/" target="_blank" rel="noopener">
               <img src="doitac-nitori.jpg" alt="" width="64" height="64">
-              <span><b>Nitori</b><small>Xem chương trình trên Facebook</small></span>
+              <span><b>Nitori</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
             </a>
             <a class="partner" href="https://www.facebook.com/share/p/1A2Rm5KUTX/" target="_blank" rel="noopener">
               <img src="doitac-cellphones.jpg" alt="" width="64" height="64">
-              <span><b>CellphoneS</b><small>Xem chương trình trên Facebook</small></span>
+              <span><b>CellphoneS</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
             </a>
           </div>
@@ -160,28 +167,33 @@
     <div class="guide">
       <header class="guide__intro">
         <p class="eyebrow">Chi tiết về các bước tham gia</p>
-        <h2 class="section-title">Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà<br><span class="guide__tagline">Chọn đúng trợ thủ, rinh quà miễn phí!</span></h2>
-        <p>Tết ai cũng mong, nhưng chuẩn bị Tết thì không ít người ngại. Dọn nhà, lau bàn thờ, nấu cỗ… bao việc dồn về cuối năm khiến nhiều người dần bỏ qua những việc Tết – truyền thống mà ông bà, cha mẹ vẫn gìn giữ bao đời.</p>
-        <p>Simplus tin rằng giữ nét đẹp ấy không cần phải vất vả. Với Tết Trẻ, bạn vẫn cùng gia đình dọn nhà, nấu cỗ, sắm sửa – chỉ là nhẹ nhàng hơn, vì đã có trợ thủ Simplus san sẻ. Bởi suy cho cùng, Tết được gắn kết, sum họp cùng “Nhà” mới là Tết.</p>
-        <p class="guide__highlight">Tết này, để Simplus lo việc nhà, bạn chỉ việc “trẻ” thôi! Chỉ với vài bước đơn giản, bạn có cơ hội nhận ngay một sản phẩm gia dụng Simplus <b>hoàn toàn miễn phí</b>, cùng cơ hội săn <b>6 giải đặc biệt</b> dành cho những bài review được yêu thích nhất.</p>
+        <h2 class="section-title">Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà<br><span class="guide__tagline">Chọn đúng - Chia sẻ hình - Rinh quà đỉnh</span></h2>
+        <p>Thích Tết vì được về nhà, nhưng ngại Tết vì bao việc phải chuẩn bị? Nhiều người trẻ tìm đến các dịch vụ để san sẻ bớt việc nhà, trong khi ba mẹ vẫn giữ nếp tự tay chuẩn bị từng thứ đón Tết.</p>
+        <p>Với mong muốn vừa giữ được nét truyền thống ngày Tết của mỗi gia đình, vừa bớt đi phần vất vả, Simplus mang đến “Thử thách Tết trẻ”, cơ hội để bạn rinh về những “trợ thủ” gia dụng và chăm sóc cá nhân, giúp việc nấu nướng, dọn dẹp ngày Tết nhanh gọn hơn, cho cả nhà thêm thời gian sum vầy.</p>
+        <p class="guide__highlight">Tết này, để Simplus lo việc nhà, bạn chỉ việc “sống trẻ” thôi! Chỉ với vài bước đơn giản, bạn có cơ hội nhận ngay một sản phẩm gia dụng Simplus <b>hoàn toàn miễn phí</b>, cùng cơ hội săn <b>6 giải đặc biệt</b> dành cho những bài review có lượt tương tác cao nhất.</p>
       </header>
 
-      <dl class="info-grid">
-        <div><dt>Thời gian diễn ra</dt><dd>26/12/2026 – 22/01/2027</dd></div>
-        <div><dt>Hashtag chương trình</dt><dd>#SimplusYoungTet #SimplusTetTre</dd></div>
-        <div><dt>Kênh chia sẻ hợp lệ</dt><dd>Facebook, Instagram hoặc TikTok cá nhân, bài đăng ở chế độ Công khai</dd></div>
-        <div><dt>Tag Simplus</dt><dd><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram), <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok)</dd></div>
+      <section class="timeline" aria-label="Các mốc thời gian quan trọng">
+        <div class="timeline__item"><span class="timeline__label">Thời gian tham gia thử thách</span><b>26/12/2026 – 22/01/2027</b></div>
+        <div class="timeline__item"><span class="timeline__label">Thời gian chốt tương tác</span><b>01/02/2027</b></div>
+        <div class="timeline__item"><span class="timeline__label">Thời gian công bố kết quả</span><b>02/02/2027</b></div>
+      </section>
+
+      <dl class="info-grid info-grid--3">
+        <div><dt>Hashtag chương trình</dt><dd>#SimplusYoungTet<br>#SimplusTetTre</dd></div>
+        <div><dt>Kênh chia sẻ hợp lệ</dt><dd>Facebook<br>Instagram<br>TikTok<small>Tài khoản cá nhân, bài đăng ở chế độ Công khai</small></dd></div>
+        <div><dt>Tag Simplus</dt><dd>Facebook: <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a><br>Instagram: <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a><br>TikTok: <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a></dd></div>
       </dl>
 
       <ol class="guide-steps">
         <li>
           <h3><small>Bước 1</small>Đăng ký thông tin</h3>
-          <p>Vào tab “Tham gia chương trình”, cửa sổ đăng ký sẽ hiện ra. Bạn điền đầy đủ các thông tin sau:</p>
+          <p>Vào tab “Tham gia chương trình”, bấm <b>Tham gia ngay</b>, cửa sổ đăng ký sẽ hiện ra. Bạn điền đầy đủ các thông tin sau:</p>
           <ul>
             <li>Họ và tên</li>
-            <li>Số điện thoại Zalo – BTC sẽ liên hệ xác nhận và giao quà qua số này</li>
+            <li>Số điện thoại Zalo – Simplus sẽ liên hệ xác nhận và giao quà qua số này</li>
             <li>Email</li>
-            <li>Địa chỉ nhận quà – ghi rõ số nhà, đường, phường/xã, quận/huyện, tỉnh/thành phố</li>
+            <li>Địa chỉ nhận quà – chọn Tỉnh/Thành phố, Phường/Xã và ghi rõ số nhà, tên đường, thôn/ấp</li>
             <li>Link trang Facebook, Instagram hoặc TikTok cá nhân – là tài khoản bạn sẽ dùng để đăng bài tham gia</li>
             <li>Số bạn bè/người theo dõi trên kênh đó</li>
           </ul>
@@ -191,14 +203,14 @@
         <li>
           <h3><small>Bước 2</small>Đọc và đồng ý Thể lệ</h3>
           <p>Sau khi gửi thông tin, bạn sẽ thấy phần <b>Yêu cầu tham gia &amp; Cam kết</b>. Hãy đọc kỹ, sau đó tích vào ô:</p>
-          <p class="quote">☑ Tôi đã đọc và đồng ý với các yêu cầu trên và Thể lệ chương trình.</p>
-          <p>Bạn cần tích chọn ô này thì nút <b>Tiếp tục</b> mới được mở để vào thử thách. Thể lệ đầy đủ xem tại tab <a href="#" data-goto="rules">“Quy định &amp; Thể lệ của chương trình”</a>.</p>
+          <p class="quote">☑ Bằng việc đánh dấu vào ô này, tôi xác nhận tham gia chương trình và đồng ý với Thể lệ chương trình. Tôi đã đọc và đồng ý với các yêu cầu trên.</p>
+          <p>Bạn cần tích chọn ô này thì nút <b>Tiếp tục</b> mới được mở để vào thử thách. Thể lệ đầy đủ xem tại tab <a href="#" data-goto="rules">“Thể lệ chương trình”</a>.</p>
         </li>
         <li>
           <h3><small>Bước 3</small>Tham gia thử thách</h3>
           <p><b>Cách chơi:</b></p>
           <ul>
-            <li>Mỗi lượt chơi, màn hình sẽ hiển thị 01 hoạt động ngày Tết ngẫu nhiên (ví dụ: dọn dẹp nhà cửa, nấu ăn đãi khách, chuẩn bị diện Tết…).</li>
+            <li>Bấm <b>QUAY</b>, vòng quay sẽ chọn ngẫu nhiên 01 hoạt động ngày Tết (ví dụ: lau dọn bàn thờ gia tiên, chuẩn bị mâm cơm Tết, làm đẹp đón Tết…).</li>
             <li>Bạn chọn sản phẩm Simplus phù hợp nhất để hoàn thành hoạt động đó.</li>
             <li>Hệ thống trả kết quả ngay.</li>
           </ul>
@@ -206,68 +218,72 @@
           <div class="outcomes">
             <div class="outcome outcome--ok">
               <b>✅ Nếu bạn chọn ĐÚNG</b>
-              <p>Màn hình chúc mừng hiện ra: bạn có cơ hội nhận [Tên sản phẩm] hoàn toàn miễn phí khi hoàn thành các bước tiếp theo. Bấm <b>Tiếp tục</b> để xem hướng dẫn nhận quà (Bước 4 &amp; 5).</p>
+              <p>Màn hình chúc mừng hiện ra: bạn có cơ hội nhận sản phẩm đó hoàn toàn miễn phí khi hoàn thành các bước tiếp theo. Bấm <b>Tiếp tục</b> để xem hướng dẫn nhận quà (Bước 4 &amp; 5).</p>
             </div>
             <div class="outcome outcome--no">
               <b>❌ Nếu bạn chọn CHƯA ĐÚNG</b>
               <ul>
                 <li>Hệ thống hiển thị: “Câu trả lời chưa chính xác. Chia sẻ hình ảnh lên kênh cá nhân để có cơ hội thử lại lần nữa nhé!”</li>
                 <li>Chia sẻ ảnh kết quả công khai lên Facebook/Instagram/TikTok kèm hashtag #SimplusYoungTet #SimplusTetTre và tag Simplus.</li>
-                <li>Tích ô “Tôi đã chia sẻ kết quả (hoặc đã chụp màn hình và chia sẻ)”.</li>
+                <li>Tích ô “Tôi đã chia sẻ kết quả”.</li>
                 <li>Bấm <b>Thử lại</b> để chơi với một hoạt động ngẫu nhiên mới.</li>
               </ul>
             </div>
           </div>
-          <p class="note">Lưu ý: BTC sẽ kiểm tra việc chia sẻ. Hoạt động ở lượt mới sẽ không trùng với hoạt động bạn đã gặp trước đó.</p>
+          <p class="note">Lưu ý: Simplus sẽ kiểm tra việc chia sẻ. Hoạt động ở lượt mới sẽ không trùng với hoạt động bạn đã gặp ở lượt trước.</p>
         </li>
         <li>
-          <h3><small>Bước 4</small>Chia sẻ kết quả &amp; gửi xác nhận qua Zalo</h3>
-          <p>Sau khi chọn đúng, bạn hoàn tất 2 việc sau để nhận quà:</p>
+          <h3><small>Bước 4</small>Chia sẻ kết quả &amp; gửi ảnh xác nhận qua Zalo OA</h3>
+          <p>Sau khi chọn đúng, bạn hoàn tất các việc sau để nhận quà:</p>
           <h4>4.1. Đăng ảnh kết quả lên mạng xã hội</h4>
           <ul>
-            <li>Bấm nút <b>Chia sẻ lên Facebook</b>, <b>Chia sẻ lên Instagram</b> hoặc <b>Chia sẻ lên TikTok</b> ngay trên màn hình. Ảnh kết quả sẽ được đính kèm.</li>
-            <li>Bài đăng phải để chế độ Công khai, có đủ hashtag #SimplusYoungTet #SimplusTetTre và tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram) hoặc <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok).</li>
-            <li>Đăng trên đúng tài khoản bạn đã khai báo ở Bước 1.</li>
+            <li>Tự viết caption theo cách riêng của bạn, kèm hashtag <b>#SimplusYoungTet #SimplusTetTre</b>.</li>
+            <li>Tag Simplus: <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram) hoặc <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok).</li>
+            <li>Để bài ở chế độ <b>Công khai</b> và đăng trên đúng tài khoản bạn đã khai báo ở Bước 1.</li>
           </ul>
-          <p class="note">Nếu ảnh không tự đính kèm khi chia sẻ, bạn hãy chụp màn hình kết quả và đăng lên trang cá nhân.</p>
-          <h4>4.2. Gửi ảnh chụp màn hình bài đăng cho BTC</h4>
-          <p>Chụp màn hình bài đăng đã đăng công khai và gửi qua Zalo cho BTC theo số: <b class="js-zalo">[Số Zalo BTC]</b>. Nên gửi từ chính số Zalo bạn đã đăng ký để BTC xác minh nhanh hơn.</p>
+          <p class="note">Với Instagram và TikTok, hình ảnh không tự đính kèm khi bấm nút “Chia sẻ”. Bạn hãy bấm <b>“Tải ảnh kết quả”</b> bên dưới hình ảnh để lưu ảnh về máy, rồi đăng ảnh đó lên kênh của mình.</p>
+          <h4>4.2. Follow Simplus và chụp màn hình</h4>
+          <p>Chụp 2 ảnh màn hình: ảnh đã nhấn <b>follow</b> kênh của Simplus và ảnh bài đăng chia sẻ kết quả.</p>
+          <p class="note">Tham gia ở kênh nào thì nhấn follow kênh đó. Không yêu cầu follow tất cả các kênh, nhưng khuyến khích follow thêm các kênh khác để cập nhật thông tin nhanh hơn.</p>
+          <h4>4.3. Gửi ảnh về Zalo OA “Simplus Việt Nam”</h4>
+          <p><a class="btn btn--zalo btn--sm" href="https://zalo.me/429911230982837035" data-zalo-oa target="_blank" rel="noopener">Truy cập Zalo Simplus Việt Nam</a></p>
+          <p>Nên gửi từ chính số Zalo bạn đã đăng ký để Simplus xác minh nhanh hơn.</p>
         </li>
         <li>
           <h3><small>Bước 5</small>Nhận quà &amp; đăng review sản phẩm</h3>
           <h4>5.1. Nhận quà</h4>
-          <p>Simplus đối chiếu ảnh bạn gửi với thông tin đăng ký. Sau khi xác nhận qua Zalo, Simplus sẽ giao đúng sản phẩm hiển thị trên website đến địa chỉ bạn đã đăng ký.</p>
-          <h4>5.2. Đăng review trong vòng 10 ngày</h4>
-          <p>Trong vòng 10 ngày kể từ ngày nhận sản phẩm, bạn đăng một bài review ngắn về sản phẩm trên Facebook/Instagram/TikTok:</p>
+          <p>Simplus đối chiếu ảnh bạn gửi với thông tin đăng ký. Sau khi xác nhận, Simplus sẽ giao đúng sản phẩm hiển thị trên website đến địa chỉ bạn đã đăng ký.</p>
+          <h4>5.2. Đăng bài review trong vòng 10 ngày</h4>
+          <p>Trong vòng 10 ngày kể từ ngày nhận hàng, bạn đăng một bài review ngắn về sản phẩm trên Facebook, Instagram hoặc TikTok:</p>
           <ul>
             <li>Chế độ Công khai</li>
             <li>Có hashtag #SimplusYoungTet #SimplusTetTre</li>
             <li>Tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a> (Facebook), <a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a> (Instagram) hoặc <a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a> (TikTok)</li>
           </ul>
-          <p class="note note--warn"><b>Quan trọng:</b> Nếu sau 10 ngày bạn chưa đăng review, Simplus sẽ liên hệ nhắc qua Zalo. Nếu vẫn không có bài review, Simplus có quyền thu hồi sản phẩm tại địa chỉ đã giao.</p>
+          <p class="note note--warn"><b>Quan trọng:</b> Nếu không đăng bài review trong vòng 10 ngày, Simplus sẽ nhắc qua Zalo, sau đó thu hồi sản phẩm theo như thể lệ mà người chơi đã đồng ý từ trước.</p>
         </li>
       </ol>
 
       <section class="guide-block prize-block">
         <h3>Cơ hội săn 6 giải đặc biệt</h3>
-        <p>Bài review hợp lệ ở Bước 5 sẽ tự động tham gia cuộc đua “Review nhận quà giá trị”. 3 bài có tương tác cao nhất trên <b>Facebook &amp; Instagram</b> sẽ nhận được các giải thưởng giá trị. Đồng thời, 3 bài có tương tác cao nhất trên <b>TikTok</b> cũng nhận được các sản phẩm tương tự.</p>
+        <p>Bài review hợp lệ ở Bước 5 sẽ tự động tham gia cuộc đua “Review nhận quà giá trị”. <b>3 bài có tương tác cao nhất trên Facebook &amp; Instagram</b> sẽ nhận được các giải thưởng giá trị. Đồng thời, <b>3 bài có tương tác cao nhất trên TikTok</b> cũng nhận được các sản phẩm tương tự.</p>
         <div class="grand-prizes grand-prizes--lg">
           <figure><span class="prize-qty" aria-label="2 giải">x2</span><img src="giai-top-1-noi-chien.jpg" alt="Giải Top 1: Nồi chiên không dầu Simplus" loading="lazy"><figcaption>Top 1<small>Nồi chiên không dầu</small></figcaption></figure>
           <figure><span class="prize-qty" aria-label="4 giải">x4</span><img src="giai-top-2-3-may-xay.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
         </div>
-        <p class="muted">Thời điểm chốt tương tác: <b>01/02/2027</b></p>
+        <p class="muted">Chốt tương tác: <b>01/02/2027</b> · Công bố kết quả: <b>02/02/2027</b></p>
       </section>
 
       <section class="guide-block">
         <h3>Những lưu ý quan trọng</h3>
         <ul>
           <li>Mỗi người chỉ được nhận quà 01 lần trong suốt chương trình.</li>
-          <li>Tất cả bài đăng phải ở chế độ Công khai và giữ nguyên đến khi chương trình kết thúc để BTC kiểm tra.</li>
-          <li>Phải có đủ cả 2 hashtag và tag đúng trang Simplus thì bài đăng mới hợp lệ.</li>
-          <li>Thông tin đăng ký cần chính xác; BTC không chịu trách nhiệm nếu không giao được quà do sai thông tin.</li>
+          <li>Tất cả bài đăng phải ở chế độ Công khai và giữ nguyên đến khi chương trình kết thúc để Simplus kiểm tra.</li>
+          <li>Phải có đủ cả 2 hashtag và tag đúng kênh Simplus thì bài đăng mới hợp lệ.</li>
+          <li>Thông tin đăng ký cần chính xác; Simplus không chịu trách nhiệm nếu không giao được quà do sai thông tin.</li>
           <li>Sản phẩm nhận được là sản phẩm hiển thị trên website khi bạn chọn đúng, không đổi sang sản phẩm khác hoặc quy đổi thành tiền mặt.</li>
-          <li>Chương trình kết thúc trên website ngày 22/01/2027.</li>
-          <li>Chi tiết đầy đủ xem tại tab <a href="#" data-goto="rules">“Quy định &amp; Thể lệ của chương trình”</a>.</li>
+          <li>Thử thách trên website kết thúc ngày 22/01/2027.</li>
+          <li>Chi tiết đầy đủ xem tại tab <a href="#" data-goto="rules">“Thể lệ chương trình”</a>.</li>
         </ul>
       </section>
 
@@ -276,25 +292,125 @@
         <details><summary>Tôi chọn sai thì có bị loại không?</summary><p>Không. Bạn chỉ cần chia sẻ ảnh kết quả, tích xác nhận và chơi lại. Không giới hạn số lượt.</p></details>
         <details><summary>Tôi có thể chọn sản phẩm mình muốn không?</summary><p>Không. Sản phẩm phụ thuộc vào hoạt động Tết ngẫu nhiên mà bạn nhận được và chọn đúng. Hoạt động được chọn dựa trên số bạn bè/người theo dõi bạn khai báo và số lượng quà còn lại trong ngày.</p></details>
         <details><summary>Cùng một tài khoản mạng xã hội có đăng ký nhiều lần được không?</summary><p>Không. Mỗi link Facebook/Instagram/TikTok chỉ được dùng để tham gia một lần.</p></details>
-        <details><summary>Bấm chia sẻ nhưng ảnh không hiện thì làm sao?</summary><p>Hãy chụp màn hình kết quả trên website và đăng thủ công lên trang cá nhân, kèm hashtag và tag Simplus.</p></details>
-        <details><summary>Tài khoản Facebook/Instagram/TikTok của tôi đang để riêng tư có được không?</summary><p>Không. Bài đăng phải để chế độ Công khai để BTC xác minh.</p></details>
-        <details><summary>Bao lâu thì tôi nhận được quà?</summary><p>Sau khi BTC xác nhận qua Zalo, sản phẩm sẽ được giao trong khoảng [X ngày làm việc].</p></details>
-        <details><summary>Tôi cần liên hệ BTC ở đâu?</summary><p>Zalo BTC: <b class="js-zalo">[Số Zalo BTC]</b> – Fanpage: Simplus Việt Nam (<a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>).</p></details>
+        <details><summary>Tôi có phải follow tất cả các kênh của Simplus không?</summary><p>Không. Bạn tham gia ở kênh nào thì chỉ cần follow kênh đó. Simplus khuyến khích bạn follow thêm các kênh khác để cập nhật thông tin nhanh hơn.</p></details>
+        <details><summary>Chia sẻ lên Instagram/TikTok nhưng ảnh không hiện thì làm sao?</summary><p>Với Instagram và TikTok, bạn bấm “Tải ảnh kết quả” để lưu ảnh về máy, rồi đăng ảnh đó lên kênh của mình kèm hashtag và tag Simplus.</p></details>
+        <details><summary>Tài khoản Facebook/Instagram/TikTok của tôi đang để riêng tư có được không?</summary><p>Không. Bài đăng phải để chế độ Công khai để Simplus xác minh.</p></details>
+        <details><summary>Bao lâu thì tôi nhận được quà?</summary><p>Sau khi Simplus xác minh ảnh bạn gửi qua Zalo OA, sản phẩm sẽ được giao đến địa chỉ bạn đã đăng ký. Simplus sẽ thông báo cho bạn qua Zalo khi gửi hàng.</p></details>
+        <details><summary>Tôi cần liên hệ Simplus ở đâu?</summary><p>Zalo OA: <a class="tag-link" href="https://zalo.me/429911230982837035" data-zalo-oa target="_blank" rel="noopener">Simplus Việt Nam</a> – Fanpage: Simplus Việt Nam (<a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>).</p></details>
       </section>
     </div>
   </section>
 
   <!-- ============ TAB 3: THỂ LỆ ============ -->
   <section class="tab-panel" id="tab-rules" role="tabpanel" hidden>
-    <h2 class="section-title center">Quy định &amp; Thể lệ chương trình</h2>
-    <div class="card placeholder">
-      <p class="muted">Thể lệ chính thức và số văn bản xác nhận của Bộ Công Thương sẽ được cập nhật tại đây.</p>
-      <dl class="facts">
-        <div><dt>Tên chương trình</dt><dd>Tết Trẻ Hay Tết Xưa – Vẫn Là Tết Nhà</dd></div>
-        <div><dt>Thời gian</dt><dd>26/12/2026 – 22/01/2027</dd></div>
-        <div><dt>Hashtag</dt><dd>#SimplusYoungTet #SimplusTetTre</dd></div>
-        <div><dt>Văn bản Bộ Công Thương</dt><dd>[Đang cập nhật]</dd></div>
-      </dl>
+    <div class="guide rules">
+      <header class="guide__intro">
+        <p class="eyebrow">Thể lệ chương trình</p>
+        <h2 class="section-title">Thử thách Tết trẻ<br><span class="guide__tagline">Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà</span></h2>
+      </header>
+
+      <section class="guide-block">
+        <h3>1. Thông tin chung</h3>
+        <dl class="facts">
+          <div><dt>Tên chương trình</dt><dd>Thử thách Tết trẻ – “Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà”</dd></div>
+          <div><dt>Đơn vị tổ chức</dt><dd>Simplus Việt Nam (sau đây gọi là “Simplus” hoặc “Ban tổ chức”)</dd></div>
+          <div><dt>Hình thức</dt><dd>Trực tuyến, tại website simplus-thuthach-tettre.com và các kênh mạng xã hội Facebook, Instagram, TikTok</dd></div>
+          <div><dt>Phạm vi</dt><dd>Toàn quốc (lãnh thổ Việt Nam)</dd></div>
+          <div><dt>Hashtag</dt><dd>#SimplusYoungTet #SimplusTetTre</dd></div>
+        </dl>
+      </section>
+
+      <section class="guide-block">
+        <h3>2. Thời gian chương trình</h3>
+        <ul>
+          <li><b>Thời gian tham gia thử thách:</b> từ 26/12/2026 đến hết 22/01/2027.</li>
+          <li><b>Thời gian chốt tương tác bài review:</b> 01/02/2027.</li>
+          <li><b>Thời gian công bố kết quả 6 giải đặc biệt:</b> 02/02/2027, trên Fanpage Simplus Việt Nam (<a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>).</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>3. Đối tượng tham gia</h3>
+        <ul>
+          <li>Cá nhân đang sinh sống tại Việt Nam, có tài khoản Zalo và tài khoản Facebook, Instagram hoặc TikTok cá nhân.</li>
+          <li>Có địa chỉ nhận hàng tại Việt Nam.</li>
+          <li>Mỗi người chỉ được đăng ký và nhận quà 01 lần trong suốt chương trình.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>4. Cơ cấu giải thưởng</h3>
+        <p><b>4.1. Quà tặng thử thách:</b> người chơi chọn đúng sản phẩm Simplus phù hợp với hoạt động Tết và hoàn thành đủ các bước sẽ nhận được chính sản phẩm đó (như hiển thị trên website), miễn phí giao hàng.</p>
+        <p><b>4.2. 6 giải đặc biệt cho bài review có tương tác cao nhất:</b></p>
+        <ul>
+          <li><b>Top 1 (02 giải):</b> Nồi chiên không dầu Simplus – 01 giải cho Facebook &amp; Instagram, 01 giải cho TikTok.</li>
+          <li><b>Top 2 &amp; Top 3 (04 giải):</b> Máy xay sinh tố Simplus – 02 giải cho Facebook &amp; Instagram, 02 giải cho TikTok.</li>
+        </ul>
+        <p>Giải thưởng không có giá trị quy đổi thành tiền mặt và không được chuyển nhượng.</p>
+      </section>
+
+      <section class="guide-block">
+        <h3>5. Cách thức tham gia</h3>
+        <ol class="rules__list">
+          <li>Truy cập website, đăng ký đầy đủ thông tin cá nhân và đồng ý với Thể lệ chương trình.</li>
+          <li>Tham gia thử thách: vòng quay chọn ngẫu nhiên một hoạt động ngày Tết, người chơi chọn sản phẩm Simplus phù hợp. Không giới hạn số lượt chơi. Mỗi lần chọn chưa đúng, người chơi chia sẻ ảnh kết quả công khai để được chơi lại.</li>
+          <li>Khi chọn đúng, người chơi chia sẻ ảnh kết quả công khai trên Facebook, Instagram hoặc TikTok cá nhân, kèm hashtag #SimplusYoungTet #SimplusTetTre và tag Simplus (@Simplus_VN trên Facebook, @simplusvietnam trên Instagram, @simplus.vn trên TikTok).</li>
+          <li>Follow kênh Simplus tương ứng với kênh đã đăng bài, chụp màn hình đã follow và màn hình bài đăng, rồi gửi về Zalo OA “Simplus Việt Nam”.</li>
+          <li>Simplus xác minh thông tin và giao sản phẩm đến địa chỉ đã đăng ký.</li>
+          <li>Trong vòng 10 ngày kể từ ngày nhận hàng, người chơi đăng một bài review ngắn về sản phẩm ở chế độ Công khai, kèm hashtag và tag Simplus như trên.</li>
+        </ol>
+      </section>
+
+      <section class="guide-block">
+        <h3>6. Điều kiện hợp lệ của bài đăng</h3>
+        <ul>
+          <li>Đăng trên đúng tài khoản Facebook, Instagram hoặc TikTok đã khai báo khi đăng ký.</li>
+          <li>Ở chế độ Công khai và giữ nguyên đến hết ngày công bố kết quả (02/02/2027).</li>
+          <li>Có đủ 2 hashtag #SimplusYoungTet #SimplusTetTre và tag đúng kênh Simplus.</li>
+          <li>Nội dung không vi phạm pháp luật, thuần phong mỹ tục, không xúc phạm cá nhân hoặc tổ chức khác, không sử dụng hình ảnh, nội dung vi phạm bản quyền.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>7. Cách xác định 6 giải đặc biệt</h3>
+        <ul>
+          <li>Chỉ xét các bài review hợp lệ theo Mục 6, được đăng sau khi người chơi nhận sản phẩm từ chương trình.</li>
+          <li>Tương tác được tính bằng tổng số lượt bày tỏ cảm xúc (thích/thả tim) và bình luận trên bài review, ghi nhận tại thời điểm chốt 01/02/2027.</li>
+          <li>Xếp hạng riêng cho 2 nhóm: Facebook &amp; Instagram, và TikTok. Mỗi nhóm chọn 3 bài có tương tác cao nhất.</li>
+          <li>Nếu có nhiều bài bằng tương tác, bài đăng sớm hơn được xếp hạng cao hơn.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>8. Nhận quà và đăng bài review</h3>
+        <ul>
+          <li>Simplus liên hệ người chơi qua số Zalo đã đăng ký để xác nhận trước khi giao quà.</li>
+          <li>Sau khi nhận sản phẩm, người chơi đăng bài review trong vòng 10 ngày. Nếu quá thời hạn này, Simplus sẽ nhắc qua Zalo. Nếu vẫn không có bài review, Simplus có quyền thu hồi sản phẩm tại địa chỉ đã giao.</li>
+          <li>Người đạt giải đặc biệt sẽ được Simplus liên hệ qua Zalo sau ngày công bố kết quả để xác nhận thông tin và gửi giải.</li>
+          <li>Simplus không chịu trách nhiệm trong trường hợp không giao được quà do người chơi cung cấp sai thông tin hoặc không liên hệ được qua Zalo.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>9. Quy định chung</h3>
+        <ul>
+          <li>Mỗi số Zalo, email, địa chỉ nhận quà và tài khoản mạng xã hội chỉ được dùng để tham gia 01 lần.</li>
+          <li>Simplus có quyền từ chối trao quà hoặc thu hồi quà nếu phát hiện người chơi gian lận, khai báo sai thông tin, dùng nhiều tài khoản hoặc vi phạm Thể lệ.</li>
+          <li>Người chơi đồng ý cho Simplus sử dụng tên tài khoản và bài đăng chia sẻ/review của mình cho mục đích truyền thông về chương trình, không phát sinh chi phí.</li>
+          <li>Chương trình không được tài trợ, xác nhận hay quản lý bởi Facebook, Instagram, TikTok hoặc Zalo, và không liên quan đến các nền tảng này.</li>
+          <li>Trong trường hợp có tranh chấp, quyết định của Simplus là quyết định cuối cùng. Simplus có quyền điều chỉnh Thể lệ khi cần thiết và sẽ thông báo công khai trên website.</li>
+        </ul>
+      </section>
+
+      <section class="guide-block">
+        <h3>10. Bảo mật thông tin</h3>
+        <p>Simplus cam kết bảo mật thông tin cá nhân của người chơi. Thông tin chỉ được sử dụng cho việc liên hệ, xác minh, gửi quà và trao giải trong chương trình, không sử dụng cho các mục đích thương mại khác.</p>
+      </section>
+
+      <section class="guide-block">
+        <h3>11. Liên hệ</h3>
+        <p>Mọi thắc mắc về chương trình, vui lòng liên hệ Zalo OA <a class="tag-link" href="https://zalo.me/429911230982837035" data-zalo-oa target="_blank" rel="noopener">Simplus Việt Nam</a> hoặc Fanpage Simplus Việt Nam (<a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>).</p>
+      </section>
     </div>
   </section>
 </main>
@@ -311,11 +427,11 @@
 <div class="modal" id="modal-register" role="dialog" aria-modal="true" aria-labelledby="reg-title" hidden>
   <div class="modal__dialog modal__dialog--register">
     <button class="modal__close" data-close aria-label="Đóng">×</button>
-    <div class="register__visual"><img src="kol.jpg" alt=""></div>
+    <img class="register__header" src="dangky-header.jpg" alt="Đăng ký tham gia cùng Simplus" width="1040" height="435">
     <form class="register__form" id="form-register" novalidate>
-      <span class="logo__img logo__img--sm"></span>
-      <h2 class="register__title" id="reg-title">Đăng ký tham gia</h2>
-      <p class="register__sub">Chia sẻ hình ảnh – Nhận quà Tết</p>
+
+      <h2 class="sr-only" id="reg-title">Đăng ký tham gia</h2>
+      <p class="register__sub">Chọn đúng - Chia sẻ hình - Rinh quà đỉnh</p>
 
       <label class="field">
         <span class="field__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7"/></svg></span>
@@ -380,18 +496,20 @@
     <h2 class="modal__title" id="consent-title">Yêu cầu tham gia &amp; Cam kết</h2>
     <div class="consent__body">
       <ol class="consent__list">
-        <li>Sau khi hoàn thành thử thách, bạn cần chia sẻ ảnh chụp kết quả lên tài khoản Facebook, Instagram hoặc TikTok ở chế độ <b>Công khai</b>, kèm hashtag <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span>.</li>
-        <li>Chụp màn hình bài đăng và gửi cho Ban tổ chức qua <b>Zalo</b> để xác minh và nhận quà.</li>
-        <li>Sau khi Simplus xác minh thông tin, sản phẩm bạn nhận được (như hiển thị trên website) sẽ được giao đến địa chỉ đã đăng ký.</li>
-        <li>Sau khi nhận sản phẩm, bạn cần đăng một bài review ngắn ở chế độ Công khai trên Facebook, Instagram hoặc TikTok, kèm hashtag <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span>, <b>trong vòng 10 ngày</b> kể từ ngày nhận.</li>
-        <li>Nếu chưa đăng review sau 10 ngày, Simplus sẽ liên hệ qua số Zalo đã đăng ký để nhắc. Nếu vẫn không có review, Simplus có quyền thu hồi sản phẩm tại địa chỉ giao hàng.</li>
+        <li>Sau khi hoàn thành thử thách, bạn cần chia sẻ ảnh kết quả lên tài khoản Facebook, Instagram hoặc TikTok cá nhân ở chế độ <b>Công khai</b>, kèm hashtag <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span>.</li>
+        <li>Chụp màn hình: ảnh đã nhấn <b>follow</b> các kênh của Simplus và ảnh đã đăng bài chia sẻ kết quả.
+          <small class="consent__note">Lưu ý: tham gia ở kênh nào thì nhấn follow kênh đó, không yêu cầu follow tất cả các kênh nhưng khuyến khích follow thêm các kênh khác để cập nhật thông tin nhanh hơn.</small></li>
+        <li>Gửi các ảnh trên về tài khoản <b>Zalo OA “Simplus Việt Nam”</b>.</li>
+        <li>Sau khi Simplus xác minh thông tin, sản phẩm nhận được (như hiển thị trên website) sẽ được giao đến địa chỉ đã đăng ký.</li>
+        <li>Sau khi nhận sản phẩm, bạn cần đăng 1 bài review ngắn ở chế độ <b>Công khai</b> trên Facebook, Instagram hoặc TikTok kèm hashtag <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span>, <b>trong vòng 10 ngày</b> kể từ ngày nhận hàng.</li>
+        <li>Nếu chưa đăng bài review sau 10 ngày, Simplus sẽ liên hệ qua số Zalo đã đăng ký để nhắc. Nếu vẫn không có bài review, Simplus có quyền thu hồi sản phẩm tại địa chỉ giao hàng.</li>
       </ol>
     </div>
     <p class="consent__privacy">Simplus cam kết bảo mật tuyệt đối các thông tin cá nhân. Các thông tin này chỉ sử dụng cho việc liên hệ, gửi quà và trao giải cho người tham gia, không nhằm các mục đích thương mại khác.</p>
     <label class="check">
       <input type="checkbox" id="consent-check">
       <span class="check__box" aria-hidden="true"></span>
-      <span>Bằng việc đánh dấu vào ô này, tôi xác nhận tham gia chương trình và đồng ý với <a href="#" data-goto="rules">Thể lệ chương trình</a> đã được Bộ Công Thương phê duyệt. Tôi đã đọc và đồng ý với các yêu cầu trên.</span>
+      <span>Bằng việc đánh dấu vào ô này, tôi xác nhận tham gia chương trình và đồng ý với <a href="#" data-goto="rules">Thể lệ chương trình</a>. Tôi đã đọc và đồng ý với các yêu cầu trên.</span>
     </label>
     <button class="btn btn--primary btn--block btn--lg" id="btn-consent" disabled>Tiếp tục</button>
   </div>
@@ -401,12 +519,12 @@
 <div class="modal" id="modal-correct" role="dialog" aria-modal="true" aria-labelledby="correct-title" hidden>
   <div class="modal__dialog modal__dialog--correct">
     <button class="modal__close" data-close aria-label="Đóng">×</button>
-    <img class="correct__cat" src="cat-thumbs.jpg" alt="">
+    <img class="correct__cat" src="chuc-mung.jpg" alt="Mèo Simomo chúc mừng bạn" width="1000" height="1000">
     <div class="correct__body">
       <h2 class="correct__title" id="correct-title">Chính xác!</h2>
       <p>Chúc mừng! Bạn đã chọn đúng sản phẩm và có cơ hội nhận <b class="js-product">…</b> <b class="hl">HOÀN TOÀN MIỄN PHÍ</b> khi hoàn thành đủ các bước.</p>
       <p>Đón một cái Tết thật “trẻ” cùng <b class="js-product">…</b> từ Simplus nhé!</p>
-      <button class="btn btn--primary btn--lg" id="btn-correct-next">Tiếp tục <span aria-hidden="true">→</span></button>
+      <button class="btn-img" id="btn-correct-next" type="button"><img src="nut-tiep-tuc.png" alt="Tiếp tục" width="640" height="153"></button>
     </div>
   </div>
 </div>
@@ -425,40 +543,40 @@
         <ol class="claim-steps">
           <li>
             <b>Chia sẻ ảnh kết quả</b>
-            <p>Bạn tự viết caption và hashtag theo cách của mình, nhớ tag Simplus và để bài ở chế độ <b>Công khai</b> rồi bấm Đăng.</p>
+            <p>Bạn tự viết caption theo cách riêng và hashtag <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span>. Tag Simplus và để bài ở chế độ <b>Công khai</b> rồi bấm Đăng.</p>
             <ul class="share-notes">
-              <li><b>Facebook:</b> nút Facebook mở thẳng bài đăng có sẵn ảnh kết quả và hashtag #SimplusYoungTet. Tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b> và chuyển bài sang chế độ <b>Công khai</b>.</li>
-              <li><b>Instagram:</b> ảnh kết quả được lưu về máy và Instagram mở ra ngay, bạn đăng ảnh và tag <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b>.</li>
-              <li><b>TikTok:</b> ảnh kết quả được lưu về máy và TikTok mở ra ngay, bạn đăng ảnh và tag <b><a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a></b>.</li>
+              <li><b>Facebook:</b> Tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b></li>
+              <li><b>Instagram:</b> Tag <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b></li>
+              <li><b>TikTok:</b> Tag <b><a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a></b></li>
             </ul>
+            <p class="share-tip"><b>Lưu ý:</b> Với kênh Instagram và TikTok, hình ảnh không tự liên kết khi bấm vào nút “Chia sẻ” bên dưới. Vui lòng bấm <b>“Tải ảnh kết quả”</b> bên dưới hình ảnh để lưu hình ảnh về máy.</p>
             <div class="share-row">
               <button class="btn btn--fb" data-share="facebook" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
               <button class="btn btn--ig" data-share="instagram" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Chia sẻ lên Instagram</button>
               <button class="btn btn--tt" data-share="tiktok" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg>Chia sẻ lên TikTok</button>
             </div>
-            <a class="tt-channel" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg>Kênh TikTok Simplus: @simplus.vn</a>
-            <p class="fineprint">Nếu ảnh không được đính kèm khi chia sẻ, vui lòng chụp màn hình kết quả và đăng lên trang cá nhân của bạn.</p>
           </li>
           <li>
-            <b>Gửi ảnh chụp bài đăng qua Zalo</b>
-            <p>Chụp màn hình bài đăng và gửi về Zalo của BTC: <b class="js-zalo">…</b></p>
-            <a class="btn btn--zalo btn--sm" id="zalo-link" target="_blank" rel="noopener">Mở Zalo</a>
+            <b>Gửi ảnh chụp qua Zalo</b>
+            <p>Gửi ảnh chụp màn hình đã nhấn <b>follow</b> các kênh của Simplus và ảnh đã đăng bài chia sẻ kết quả về Zalo OA <b>“Simplus Việt Nam”</b>.</p>
+            <p class="fineprint">Lưu ý: tham gia ở kênh nào thì nhấn follow kênh đó, không yêu cầu follow tất cả các kênh nhưng khuyến khích follow thêm các kênh khác để cập nhật thông tin nhanh hơn.</p>
+            <a class="btn btn--zalo btn--sm" href="https://zalo.me/429911230982837035" data-zalo-oa target="_blank" rel="noopener">Truy cập Zalo Simplus Việt Nam</a>
           </li>
           <li>
             <b>Simplus xác nhận &amp; gửi quà</b>
             <p>Simplus xác nhận thông tin và gửi đến bạn <b class="js-product">…</b> như hiển thị trên website.</p>
           </li>
           <li>
-            <b>Đăng review trong 10 ngày</b>
+            <b>Đăng bài review trong vòng 10 ngày</b>
             <p>Sau khi nhận hàng, đăng một bài review ngắn ở chế độ Công khai, kèm hashtag và tag như trên.</p>
-            <p>3 bài có tương tác cao nhất trên <b>Facebook &amp; Instagram</b> sẽ nhận được các giải thưởng giá trị. Đồng thời, 3 bài có tương tác cao nhất trên <b>TikTok</b> cũng nhận được các sản phẩm tương tự.</p>
+            <p class="prize-hl"><b>3 bài có tương tác cao nhất trên Facebook &amp; Instagram sẽ nhận được các giải thưởng giá trị. Đồng thời, 3 bài có tương tác cao nhất trên TikTok cũng nhận được các sản phẩm tương tự.</b></p>
             <div class="grand-prizes">
               <figure><span class="prize-qty" aria-label="2 giải">x2</span><img src="giai-top-1-noi-chien.jpg" alt="Giải Top 1: Nồi chiên không dầu Simplus" loading="lazy"><figcaption>Top 1<small>Nồi chiên không dầu</small></figcaption></figure>
               <figure><span class="prize-qty" aria-label="4 giải">x4</span><img src="giai-top-2-3-may-xay.jpg" alt="Giải Top 2 và Top 3: Máy xay sinh tố Simplus" loading="lazy"><figcaption>Top 2 &amp; Top 3<small>Máy xay sinh tố</small></figcaption></figure>
             </div>
           </li>
         </ol>
-        <div class="warn"><b>Không đăng review trong 10 ngày?</b> Simplus sẽ nhắc qua Zalo, sau đó thu hồi sản phẩm.</div>
+        <div class="warn"><b>Nếu không đăng bài review trong vòng 10 ngày</b> Simplus sẽ nhắc qua Zalo, sau đó thu hồi sản phẩm theo như thể lệ mà người chơi đã đồng ý từ trước.</div>
       </div>
     </div>
   </div>
@@ -476,18 +594,17 @@
         <h2 class="modal__title" id="wrong-title">Câu trả lời chưa chính xác</h2>
         <p class="lead-sm">Chia sẻ hình ảnh lên kênh cá nhân để có cơ hội thử lại lần nữa nhé!</p>
         <p>Đăng ảnh ở chế độ Công khai trên Facebook/Instagram/TikTok kèm <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span> và tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b> (Facebook), <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b> (Instagram) hoặc <a href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><b>@simplus.vn</b></a> (TikTok).</p>
+        <p class="share-tip"><b>Lưu ý:</b> Với kênh Instagram và TikTok, hình ảnh không tự liên kết khi bấm vào nút “Chia sẻ” bên dưới. Vui lòng bấm <b>“Tải ảnh kết quả”</b> bên dưới hình ảnh để lưu hình ảnh về máy.</p>
         <div class="share-row">
           <button class="btn btn--fb" data-share="facebook" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
           <button class="btn btn--ig" data-share="instagram" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Chia sẻ lên Instagram</button>
           <button class="btn btn--tt" data-share="tiktok" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg>Chia sẻ lên TikTok</button>
         </div>
-        <a class="tt-channel" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 2h-3.3v13.4a2.9 2.9 0 1 1-2.9-2.9c.3 0 .6 0 .9.1V9.2a6.2 6.2 0 1 0 5.3 6.2V8.6a7.9 7.9 0 0 0 4.6 1.5V6.8A4.6 4.6 0 0 1 16.6 2z"/></svg>Kênh TikTok Simplus: @simplus.vn</a>
-        <p class="fineprint">Nếu ảnh không được đính kèm khi chia sẻ, vui lòng chụp màn hình kết quả và đăng lên trang cá nhân của bạn.</p>
 
         <label class="check">
           <input type="checkbox" id="shared-check">
           <span class="check__box" aria-hidden="true"></span>
-          <span>Tôi đã chia sẻ kết quả (hoặc đã chụp màn hình và chia sẻ)</span>
+          <span>Tôi đã chia sẻ kết quả</span>
         </label>
         <button class="btn btn--primary btn--block btn--lg" id="btn-retry" disabled>Thử lại</button>
       </div>

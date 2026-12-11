@@ -13,7 +13,9 @@ const CONFIG = {
   // URL Ứng dụng web Google Apps Script (lưu người tham gia vào Google Sheets, chặn trùng, chia quà theo ngày).
   // Để trống = chế độ demo, chỉ lưu tạm trên trình duyệt. Xem apps-script/HUONG-DAN.md
   apiUrl: 'https://script.google.com/macros/s/AKfycbyDbkbtP4jzqZtpD82zw6gpHpO5fj6h-h4py_aEVSHlrjvmSJhfSE2GpdNdqpr1ACiT/exec',
-  zaloNumber: '[Số Zalo BTC]',        // ví dụ: '0901234567'
+  // Người chơi gửi ảnh xác nhận về Zalo OA "Simplus Việt Nam" (mã QR: zalo-qr.jpg)
+  zaloOaName: 'Simplus Việt Nam',
+  zaloOaUrl: 'https://zalo.me/429911230982837035',
   fbTag: '@Simplus_VN',
   igTag: '@simplusvietnam',
   ttTag: '@simplus.vn',
@@ -41,16 +43,16 @@ const PRODUCTS = [
 
 /* Hoạt động Tết ↔ đáp án đúng. Ảnh: hoatdong-<id 2 chữ số>.jpg */
 const ACTIVITIES = [
-  { id: 1,  name: 'Dọn bàn thờ tổ tiên',                     product: 'XCQH018WH00' },
-  { id: 2,  name: 'Rã thịt đông',                            product: 'DZGH013WH02' },
-  { id: 3,  name: 'Ủi áo dài',                               product: 'GTJH022CW00' },
-  { id: 4,  name: 'Làm tóc xinh đi chơi Tết',                product: 'JFBA012PK00' },
-  { id: 5,  name: 'Rán bánh chưng',                          product: 'KQKX002CW00' },
-  { id: 6,  name: 'Tổng vệ sinh nhà cửa',                    product: 'XCQH002WH00' },
-  { id: 7,  name: 'Pha trà mời khách',                       product: 'DRSH007' },
-  { id: 8,  name: 'Xay tỏi làm nhân chả giò',                product: 'DDJR007CW00' },
-  { id: 9,  name: 'Bào củ/ quả làm mứt Tết',                 product: 'PSQH001WY01' },
-  { id: 10, name: 'Nấu xôi/ Nấu cơm cho mâm cỗ ngày Tết',    product: 'DFBA014CW00' },
+  { id: 1,  name: 'Lau dọn bàn thờ gia tiên',        product: 'XCQH018WH00' },
+  { id: 2,  name: 'Rã đông thực phẩm ngày Tết',      product: 'DZGH013WH02' },
+  { id: 3,  name: 'Là phẳng áo dài đón Tết',         product: 'GTJH022CW00' },
+  { id: 4,  name: 'Làm đẹp đón Tết',                 product: 'JFBA012PK00' },
+  { id: 5,  name: 'Chiên bánh chưng giòn rụm',       product: 'KQKX002CW00' },
+  { id: 6,  name: 'Tổng vệ sinh nhà cửa đón Tết',    product: 'XCQH002WH00' },
+  { id: 7,  name: 'Pha trà mời khách',               product: 'DRSH007' },
+  { id: 8,  name: 'Xay nguyên liệu làm nhân chả giò', product: 'DDJR007CW00' },
+  { id: 9,  name: 'Làm dưa món đón Tết',             product: 'PSQH001WY01' },
+  { id: 10, name: 'Chuẩn bị mâm cơm Tết',            product: 'DFBA014CW00' },
 ];
 
 /* ---------- CHIA QUÀ THEO NGÀY (file "Tần suất chia sản phẩm") ----------

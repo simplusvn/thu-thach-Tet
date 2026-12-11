@@ -391,6 +391,9 @@ function buildWheel() {
     svg += `<path d="M0 0L${x1.toFixed(2)} ${y1.toFixed(2)}A${R} ${R} 0 0 1 ${x2.toFixed(2)} ${y2.toFixed(2)}Z" fill="${WHEEL_COLORS[i % 2]}"/>`;
   });
   svg += `<circle r="${R}" fill="url(#wheel-shade)"/>`;
+  // Viền vàng của đĩa quay: phủ kín viền vàng có sẵn trong ảnh nền để chỉ thấy 1 vòng quay
+  svg += '<linearGradient id="wheel-rim" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffe7a8"/><stop offset=".5" stop-color="#f5c463"/><stop offset="1" stop-color="#e0a443"/></linearGradient>';
+  svg += `<circle r="${R - 2.6}" fill="none" stroke="url(#wheel-rim)" stroke-width="5.2"/>`;
   $('#wheel-disc').innerHTML = svg;
 }
 
@@ -694,10 +697,8 @@ function renderStage() {
   $('#done').hidden = state.stage !== 'won';
 }
 function init() {
-  $$('.js-zalo').forEach((el) => { el.textContent = CONFIG.zaloNumber; });
-  const zaloDigits = CONFIG.zaloNumber.replace(/\D/g, '');
-  const zl = $('#zalo-link');
-  if (zaloDigits) zl.href = 'https://zalo.me/' + zaloDigits; else zl.hidden = true;
+  // Zalo OA "Simplus Việt Nam": mọi link có data-zalo-oa lấy địa chỉ từ config.js
+  $$('[data-zalo-oa]').forEach((el) => { el.href = CONFIG.zaloOaUrl; });
 
   renderProducts();
   buildWheel();

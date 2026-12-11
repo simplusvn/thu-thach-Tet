@@ -120,7 +120,7 @@ async function renderCorrectImage(product) {
 
   // 4) Dòng hướng dẫn
   ctx.fillStyle = '#2347a8';
-  const note = `Chụp màn hình bài đăng, gửi Zalo ${CONFIG.zaloNumber} của BTC Simplus`;
+  const note = `Chụp màn hình bài đăng, gửi về Zalo OA “${CONFIG.zaloOaName}”`;
   fitText(ctx, note, 660, 22, 500, '"Be Vietnam Pro"');
   ctx.fillText(note, 512, 612);
 
