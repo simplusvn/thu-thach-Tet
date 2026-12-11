@@ -433,6 +433,7 @@ a { color: var(--blue-700); }
 .zalo-oa { display: flex; gap: 14px; align-items: center; margin: 6px 0 10px; }
 .zalo-oa__ways { margin: 0; padding-left: 0; list-style: none; display: grid; gap: 6px; font-size: 14px; color: #2c3758; flex: 1; }
 .zalo-oa__qr { width: 132px; height: 132px; flex: none; border: 1px solid var(--line); border-radius: 10px; padding: 6px; background: #fff; }
+.zalo-example { display: inline-block; background: #e8f1ff; border: 1px dashed #7aa7ec; border-radius: 12px 12px 12px 4px; padding: 6px 12px; font-size: 14px; color: #1f3a7a; margin: 2px 0 10px !important; }
 .prize-hl { background: #fff4d6; border: 1.5px solid var(--gold-300); border-radius: var(--radius-sm); padding: 10px 12px; }
 .prize-hl b { color: var(--red-600) !important; }
 .share-notes { margin: 4px 0 6px; padding-left: 18px; font-size: 14px; color: #2c3758; display: grid; gap: 3px; }
