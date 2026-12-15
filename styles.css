@@ -90,13 +90,14 @@ a { color: var(--blue-700); }
 .tab:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
 
 /* ===== Hero ===== */
-/* Banner: ảnh chính tối đa 1400px; trên màn hình rộng, hai bên là dải màu lấy từ mép banner (trời xanh → nền cát), mép ảnh mờ dần vào nền */
+/* Banner: điện thoại dùng banner-tet.jpg (tối đa 1400px, hai bên là dải màu lấy từ mép banner);
+   từ 768px trở lên dùng banner riêng cho máy tính banner-tet-pc.webp, trải hết chiều ngang */
 .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #a9cdfa 0%, #cfe2fa 30%, #dce9fa 58%, #f3e2cf 82%, #f8d9b8 100%); }
-.hero img { position: relative; display: block; max-width: 1400px; margin: 0 auto; }
-@media (min-width: 1401px) {
-  .hero img { -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%); mask-image: linear-gradient(90deg, transparent 0, #000 70px, #000 calc(100% - 70px), transparent 100%); }
+.hero picture { display: block; }
+.hero img { position: relative; display: block; max-width: 1400px; margin: 0 auto; width: 100%; height: auto; }
+@media (min-width: 768px) {
+  .hero img { max-width: none; }
 }
-.hero img { width: 100%; height: auto; }
 
 /* ===== Panels ===== */
 .tab-panel { padding: 48px 0 72px; animation: fade .35s ease; }
