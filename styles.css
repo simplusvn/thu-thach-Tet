@@ -262,7 +262,7 @@ a { color: var(--blue-700); }
 .product[aria-checked="true"] .product__radio::after { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
 
 .done { display: flex; align-items: center; gap: 28px; max-width: 760px; margin: 0 auto; }
-.done__cat { width: 160px; border-radius: var(--radius); flex: none; }
+.done__cat { width: 160px; height: auto; border-radius: var(--radius); flex: none; }
 
 /* ===== Tab 2 / Tab 3 ===== */
 .steps-list { counter-reset: s; list-style: none; padding: 0; margin: 32px auto 0; max-width: 820px; display: grid; gap: 14px; }
