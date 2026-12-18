@@ -93,10 +93,41 @@ a { color: var(--blue-700); }
 /* Banner: điện thoại dùng banner-tet.jpg (tối đa 1400px, hai bên là dải màu lấy từ mép banner);
    từ 768px trở lên dùng banner riêng cho máy tính banner-tet-pc.webp, trải hết chiều ngang */
 .hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #a9cdfa 0%, #cfe2fa 30%, #dce9fa 58%, #f3e2cf 82%, #f8d9b8 100%); }
+.hero__frame { position: relative; max-width: 1400px; margin: 0 auto; }
 .hero picture { display: block; }
-.hero img { position: relative; display: block; max-width: 1400px; margin: 0 auto; width: 100%; height: auto; }
+.hero picture img { display: block; width: 100%; height: auto; }
 @media (min-width: 768px) {
-  .hero img { max-width: none; }
+  .hero__frame { max-width: none; }
+}
+
+/* Dải quà xoay vòng: phủ lên hàng sản phẩm tĩnh của banner (toạ độ % theo từng ảnh banner).
+   Nền cùng màu thẻ trắng của banner, mép mờ dần để hoà vào ảnh. */
+.hero__prizes {
+  position: absolute; left: 5%; top: 61.5%; width: 43.4%; height: 24.4%;   /* banner-tet.jpg 2400x1200 */
+  container-type: inline-size; overflow: hidden;
+  background: #fbf4f2;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image: linear-gradient(90deg, transparent 0, #000 3%, #000 97%, transparent 100%), linear-gradient(180deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-composite: intersect;
+}
+@media (min-width: 768px) {
+  .hero__prizes { left: 18.5%; top: 59.2%; width: 29.75%; height: 24.8%; }  /* banner-tet-pc.webp 2000x667 */
+}
+.hero__track {
+  display: flex; align-items: center; width: max-content; height: 100%;
+  animation: prize-marquee 30s linear infinite;
+  -webkit-mask-image: none;
+}
+.hero__track img { flex: none; width: 23cqw; height: auto; max-height: 88%; aspect-ratio: 1; object-fit: contain; margin: 0 1cqw;
+  /* bóng đổ + viền mờ để sản phẩm màu trắng (máy hút bụi, nồi...) không lẫn vào nền trắng của khung */
+  filter: drop-shadow(0 0 1px rgba(60,70,100,.55)) drop-shadow(0 0.6cqw 0.8cqw rgba(14,42,115,.22)); }
+/* Nồi cơm: chỉ viền nhẹ quanh sản phẩm, không bóng đổ */
+.hero__track img[src="qua-06.webp"] { filter: drop-shadow(0 0 1px rgba(110,100,90,.6)) drop-shadow(0 0 0.5px rgba(110,100,90,.4)); }
+.hero__prizes:hover .hero__track { animation-play-state: paused; }
+@keyframes prize-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__track { animation: none; }
 }
 
 /* ===== Panels ===== */
