@@ -208,10 +208,7 @@ async function renderOgImage(kind, product, posterSrc) {
   } else {
     ctx.fillStyle = '#0e2a73';
     ctx.font = '800 38px "Be Vietnam Pro"';
-    wrapLines(ctx, 'Bạn có chọn đúng trợ thủ Simplus?', maxW).forEach((l) => { ctx.fillText(l, x0, y); y += 46; });
-    ctx.fillStyle = '#2c3758';
-    ctx.font = '500 23px "Be Vietnam Pro"';
-    wrapLines(ctx, 'Chơi thử thách Tết cùng Simplus – chọn đúng là rinh quà miễn phí.', maxW).forEach((l) => { ctx.fillText(l, x0, y); y += 32; });
+    ['Chọn đúng – Chia sẻ hình', 'Rinh quà đỉnh'].forEach((l) => { fitText(ctx, l, maxW, 38, '800', '"Be Vietnam Pro"'); ctx.fillText(l, x0, y); y += 48; });
   }
 
   // Nút kêu gọi

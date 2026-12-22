@@ -84,7 +84,7 @@ const pad2 = (n) => String(n).padStart(2, '0');
 
 /* Đường dẫn ảnh/trang chia sẻ (được tạo sẵn bằng tools/generate-share.html) */
 const SHARE = {
-  slug: (kind, code) => (kind === 'correct' ? code : 'thu-lai'),
+  slug: (kind, code) => (kind === 'correct' ? code : 'thu-lai-2'),
   poster: (kind, code) => (kind === 'correct' ? `ketqua-${code}.jpg` : 'poster-wrong.jpg'),
   // Ảnh xem trước độ phân giải cao. Mỗi lần đổi ảnh xem trước thì đổi tên (hd → tet → tettre → lny) để Facebook đọc lại thay vì dùng bản cũ đã lưu.
   og: (slug) => `og-lny-${slug}.jpg`,

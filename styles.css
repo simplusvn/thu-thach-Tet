@@ -90,12 +90,41 @@ a { color: var(--blue-700); }
 .tab:focus-visible, .btn:focus-visible { outline: 3px solid var(--gold-500); outline-offset: 2px; }
 
 /* ===== Hero ===== */
-/* Banner video: điện thoại dùng banner-tet-mobile.mp4 (2:1, tối đa 1400px, hai bên là dải màu nền);
-   từ 768px trở lên dùng banner-tet-pc.mp4 (3:1), trải hết chiều ngang */
-.hero__video { display: block; width: 100%; height: auto; aspect-ratio: 2 / 1; object-fit: cover; }
+/* Banner: điện thoại dùng banner-lny-mobile.webp (2:1, tối đa 1400px, hai bên là dải màu nền);
+   từ 768px trở lên dùng banner-lny-pc.webp (3:1), trải hết chiều ngang */
+.hero { position: relative; overflow: hidden; background: linear-gradient(180deg, #a9cdfa 0%, #cfe2fa 30%, #dce9fa 58%, #f3e2cf 82%, #f8d9b8 100%); }
+.hero__frame { position: relative; max-width: 1400px; margin: 0 auto; }
+.hero picture { display: block; }
+.hero picture img { display: block; width: 100%; height: auto; }
 @media (min-width: 768px) {
   .hero__frame { max-width: none; }
-  .hero__video { aspect-ratio: 3 / 1; }
+}
+
+/* Dải quà xoay vòng trong khung "Quà cho tất cả người tham gia" (toạ độ % theo từng ảnh banner).
+   Nền trong suốt để thấy khung của banner, hai mép mờ dần. */
+.hero__prizes {
+  position: absolute; left: 4.9%; top: 60.6%; width: 43.4%; height: 22%;   /* banner-lny-mobile.webp 1800x900 */
+  container-type: inline-size; overflow: hidden;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+@media (min-width: 768px) {
+  .hero__prizes { left: 18.5%; top: 58.3%; width: 31.1%; height: 23.4%; }  /* banner-lny-pc.webp 3000x1000 */
+}
+/* Track gồm 2 lượt sản phẩm giống hệt nhau; chạy hết 1 lượt (-50%) thì quay về đầu, nhìn liền mạch.
+   Tăng thời gian (45s) để chạy chậm hơn. */
+.hero__track {
+  display: flex; align-items: flex-end; width: max-content; height: 100%;
+  animation: prize-marquee 45s linear infinite;
+  will-change: transform;
+}
+.hero__track img { flex: none; width: 23cqw; height: 94%; object-fit: contain; object-position: center bottom; padding: 0 1cqw; box-sizing: content-box;
+  /* bóng mờ để sản phẩm màu trắng không lẫn vào nền trắng của khung */
+  filter: drop-shadow(0 0 1px rgba(60,70,100,.45)) drop-shadow(0 0.6cqw 0.8cqw rgba(14,42,115,.18)); }
+.hero__prizes:hover .hero__track { animation-play-state: paused; }
+@keyframes prize-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .hero__track { animation: none; }
 }
 
 /* ===== Panels ===== */
@@ -171,7 +200,8 @@ a { color: var(--blue-700); }
 .spin__stage { position: relative; }
 .spin__bg { display: block; width: 100%; height: auto; }
 /* Kim chỉ cắt từ ảnh vòng quay, đặt đúng chỗ kim trong ảnh và nằm trên phần quay */
-.wheel__pin { position: absolute; left: 44.5%; top: 26.5%; width: 10.375%; height: auto; z-index: 3; pointer-events: none; }
+.wheel__pin { position: absolute; left: 46.083%; top: 26.833%; width: 7.833%; height: auto; z-index: 3; pointer-events: none;
+  filter: drop-shadow(0 2px 2px rgba(120, 70, 0, .28)); }  /* vongquay-kim-2.png: cắt đúng vị trí (553,322) trên ảnh nền 1200x1200 */
 .spin.is-leaving { animation: spinOut .35s ease forwards; }
 @keyframes spinOut { to { opacity: 0; transform: scale(.94); } }
 .spin__title { font-family: var(--font-round); font-weight: 800; font-size: clamp(20px, 2.4vw, 24px); line-height: 1.25; color: var(--blue-900); margin: 10px 0 22px; }

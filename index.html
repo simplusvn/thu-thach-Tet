@@ -32,14 +32,39 @@
 <!-- ============ HERO BANNER ============ -->
 <section class="hero">
   <div class="hero__frame">
-    <!-- Banner video: máy tính (từ 768px) dùng bản ngang 3:1, điện thoại dùng bản 2:1 -->
-    <video class="hero__video" autoplay muted loop playsinline preload="auto"
-           poster="banner-tet-mobile-video.jpg" width="1600" height="800"
-           aria-label="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia khi hoàn thành đủ các bước, cùng 6 giải đặc biệt.">
-      <source media="(min-width: 768px)" src="banner-tet-pc.mp4" type="video/mp4">
-      <source src="banner-tet-mobile.mp4" type="video/mp4">
-    </video>
-    <script>if (matchMedia('(min-width: 768px)').matches) document.currentScript.previousElementSibling.poster = 'banner-tet-pc-video.jpg';</script>
+    <!-- Banner: máy tính (từ 768px) dùng bản ngang 3:1, điện thoại dùng bản 2:1.
+         Khung "Quà cho tất cả người tham gia" trong ảnh để trống, dải sản phẩm chạy bên dưới đặt đè lên. -->
+    <picture>
+      <source media="(min-width: 768px)" srcset="banner-lny-pc.webp" width="3000" height="1000">
+      <img src="banner-lny-mobile.webp" alt="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia khi hoàn thành đủ các bước, cùng 6 giải đặc biệt." width="1800" height="900">
+    </picture>
+    <!-- Dải quà xoay vòng, đặt vào khung "Quà cho tất cả người tham gia" của banner -->
+    <div class="hero__prizes" role="img" aria-label="Các phần quà Simplus dành cho người tham gia">
+      <div class="hero__track" aria-hidden="true">
+        <img src="qua-01.webp" alt="Nồi chiên không dầu kiêm lò nướng" width="400" height="400">
+        <img src="qua-02.webp" alt="Ấm siêu tốc" width="400" height="400">
+        <img src="qua-03.webp" alt="Bàn ủi hơi nước cầm tay" width="400" height="400">
+        <img src="qua-04.webp" alt="Nồi điện đa năng" width="400" height="400">
+        <img src="qua-05.webp" alt="Máy xay tỏi" width="400" height="400">
+        <img src="qua-06.webp" alt="Nồi cơm điện" width="400" height="400">
+        <img src="qua-07.webp" alt="Máy uốn duỗi tóc 2 trong 1" width="400" height="400">
+        <img src="qua-08.webp" alt="Bộ bào rau củ quả" width="400" height="400">
+        <img src="qua-09.webp" alt="Ấm siêu tốc" width="400" height="400">
+        <img src="qua-10.webp" alt="Máy hút bụi cầm tay" width="400" height="400">
+        <img src="qua-11.webp" alt="Máy hút bụi có dây" width="400" height="400">
+        <img src="qua-01.webp" alt="Nồi chiên không dầu kiêm lò nướng" width="400" height="400">
+        <img src="qua-02.webp" alt="Ấm siêu tốc" width="400" height="400">
+        <img src="qua-03.webp" alt="Bàn ủi hơi nước cầm tay" width="400" height="400">
+        <img src="qua-04.webp" alt="Nồi điện đa năng" width="400" height="400">
+        <img src="qua-05.webp" alt="Máy xay tỏi" width="400" height="400">
+        <img src="qua-06.webp" alt="Nồi cơm điện" width="400" height="400">
+        <img src="qua-07.webp" alt="Máy uốn duỗi tóc 2 trong 1" width="400" height="400">
+        <img src="qua-08.webp" alt="Bộ bào rau củ quả" width="400" height="400">
+        <img src="qua-09.webp" alt="Ấm siêu tốc" width="400" height="400">
+        <img src="qua-10.webp" alt="Máy hút bụi cầm tay" width="400" height="400">
+        <img src="qua-11.webp" alt="Máy hút bụi có dây" width="400" height="400">
+      </div>
+    </div>
   </div>
 </section>
 
@@ -91,7 +116,7 @@
               <svg class="wheel__disc" id="wheel-disc" viewBox="-160 -160 320 320" aria-hidden="true"></svg>
               <button class="wheel__hub" id="btn-spin" type="button">QUAY</button>
             </div>
-            <img class="wheel__pin" src="vongquay-kim.png" alt="" aria-hidden="true" width="166" height="182">
+            <img class="wheel__pin" src="vongquay-kim-2.png" alt="" aria-hidden="true" width="94" height="124">
           </div>
           <p class="wheel__hint" id="wheel-hint" aria-live="polite">Bấm <b>QUAY</b> để vòng quay chọn hoạt động cho bạn</p>
         </div>
@@ -155,7 +180,7 @@
               <span><b>CoupleTX</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
             </a>
-            <a class="partner" href="https://www.facebook.com/KUMEOfficialStore" target="_blank" rel="noopener">
+            <a class="partner" href="https://www.facebook.com/KUME.vn" target="_blank" rel="noopener">
               <img src="doitac-kume.jpg" alt="" width="64" height="64">
               <span><b>KUME</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
