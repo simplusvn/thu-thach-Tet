@@ -86,8 +86,8 @@ const pad2 = (n) => String(n).padStart(2, '0');
 const SHARE = {
   slug: (kind, code) => (kind === 'correct' ? code : 'thu-lai'),
   poster: (kind, code) => (kind === 'correct' ? `ketqua-${code}.jpg` : 'poster-wrong.jpg'),
-  // Ảnh xem trước độ phân giải cao. Mỗi lần đổi ảnh xem trước thì đổi tên (hd → tet → tettre) để Facebook đọc lại thay vì dùng bản cũ đã lưu.
-  og: (slug) => `og-tettre-${slug}.jpg`,
-  page: (slug) => `chiase-tettre-${slug}.html`,
+  // Ảnh xem trước độ phân giải cao. Mỗi lần đổi ảnh xem trước thì đổi tên (hd → tet → tettre → lny) để Facebook đọc lại thay vì dùng bản cũ đã lưu.
+  og: (slug) => `og-lny-${slug}.jpg`,
+  page: (slug) => `chiase-lny-${slug}.html`,
   abs: (path) => CONFIG.siteUrl.replace(/\/$/, '') + '/' + path,
 };
