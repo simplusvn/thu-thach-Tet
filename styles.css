@@ -100,27 +100,26 @@ a { color: var(--blue-700); }
   .hero__frame { max-width: none; }
 }
 
-/* Dải quà xoay vòng trong khung "Quà cho tất cả người tham gia" (toạ độ % theo từng ảnh banner).
-   Nền trong suốt để thấy khung của banner, hai mép mờ dần. */
+/* Dải sản phẩm trong khung "Quà cho tất cả người tham gia" (toạ độ % theo từng ảnh banner).
+   banner-lny-qua.webp (3742x350) = đúng 1 lượt sản phẩm cắt từ video banner, lặp ngang liền mạch. */
 .hero__prizes {
-  position: absolute; left: 4.9%; top: 60.6%; width: 43.4%; height: 22%;   /* banner-lny-mobile.webp 1800x900 */
-  container-type: inline-size; overflow: hidden;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+  position: absolute; left: 4.86%; top: 60.3%; width: 43.4%; height: 22.6%;   /* banner-lny-mobile.webp 1800x900 */
+  overflow: hidden;
+  /* nền banner dưới khung đã được tô trùng màu nền dải sản phẩm → chỉ cần mờ 2 mép trái/phải */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 6%, #000 94%, transparent 100%);
 }
 @media (min-width: 768px) {
-  .hero__prizes { left: 18.5%; top: 58.3%; width: 31.1%; height: 23.4%; }  /* banner-lny-pc.webp 3000x1000 */
+  .hero__prizes { left: 18.52%; top: 57.99%; width: 31.02%; height: 24.31%; }  /* banner-lny-pc.webp 3000x1000 */
 }
-/* Track gồm 2 lượt sản phẩm giống hệt nhau; chạy hết 1 lượt (-50%) thì quay về đầu, nhìn liền mạch.
-   Tăng thời gian (45s) để chạy chậm hơn. */
+/* Track = 2 lượt ảnh nối nhau; chạy hết 1 lượt (-50%) thì quay về đầu, nhìn liền mạch.
+   Video gốc chạy 1 lượt trong ~12,5 giây; 16 giây = chậm hơn khoảng 1/4. Muốn chậm/nhanh hơn thì sửa số giây. */
 .hero__track {
-  display: flex; align-items: flex-end; width: max-content; height: 100%;
-  animation: prize-marquee 45s linear infinite;
+  height: 100%; aspect-ratio: 7484 / 350;
+  background: url("banner-lny-qua.webp") repeat-x 0 0 / auto 100%;
+  animation: prize-marquee 16s linear infinite;
   will-change: transform;
 }
-.hero__track img { flex: none; width: 23cqw; height: 94%; object-fit: contain; object-position: center bottom; padding: 0 1cqw; box-sizing: content-box;
-  /* bóng mờ để sản phẩm màu trắng không lẫn vào nền trắng của khung */
-  filter: drop-shadow(0 0 1px rgba(60,70,100,.45)) drop-shadow(0 0.6cqw 0.8cqw rgba(14,42,115,.18)); }
 .hero__prizes:hover .hero__track { animation-play-state: paused; }
 @keyframes prize-marquee { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-50%, 0, 0); } }
 @media (prefers-reduced-motion: reduce) {
