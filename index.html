@@ -35,9 +35,11 @@
     <!-- Banner: máy tính (từ 768px) dùng bản ngang 3:1, điện thoại dùng bản 2:1.
          Khung "Quà cho tất cả người tham gia" trong ảnh để trống, dải sản phẩm chạy bên dưới đặt đè lên. -->
     <picture>
-      <source media="(min-width: 768px)" srcset="banner-lny-pc.webp" width="3000" height="1000">
-      <img src="banner-lny-mobile.webp" alt="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia khi hoàn thành đủ các bước, cùng 6 giải đặc biệt." width="1800" height="900">
+      <source media="(min-width: 768px)" srcset="banner-tet-nen-pc.webp" width="3000" height="1000">
+      <img src="banner-tet-nen-mobile.webp" alt="Simplus – Tết Trẻ Hay Tết Xưa, Vẫn Là Tết Nhà. Quà cho tất cả người tham gia khi hoàn thành đủ các bước, cùng 6 giải đặc biệt." width="1800" height="900">
     </picture>
+    <!-- Pháo hoa nhấp nháy trên nền trời của banner (vị trí từng chùm ở styles.css, mục .fw) -->
+    <div class="fw" aria-hidden="true"><i></i><i></i><i></i></div>
     <!-- Dải sản phẩm lấy từ video banner (1 lượt 11 sản phẩm, nối đầu–đuôi liền mạch), chạy trong khung "Quà cho tất cả người tham gia" -->
     <div class="hero__prizes" role="img" aria-label="Các phần quà Simplus dành cho người tham gia: máy hút bụi cầm tay, ấm siêu tốc, bàn ủi hơi nước, nồi điện đa năng, nồi cơm điện, máy xay tỏi, bộ bào rau củ, máy hút bụi, nồi chiên không dầu kiêm lò nướng, máy uốn duỗi tóc">
       <div class="hero__track" aria-hidden="true"></div>
@@ -68,8 +70,7 @@
         </ol>
 
         <div class="intro__cta">
-          <button class="btn btn--primary btn--lg" id="cta-join">Tham gia ngay <span aria-hidden="true">→</span></button>
-          <p class="date-note">Thời gian: <b>26/12/2026 – 22/01/2027</b></p>
+          <button class="btn btn--join" id="cta-join">Tham gia ngay <span aria-hidden="true">→</span></button>
         </div>
       </div>
     </div>
@@ -124,6 +125,20 @@
       </div>
     </div>
 
+    <!-- Dải mốc thời gian -->
+    <section class="dates" aria-label="Các mốc thời gian quan trọng">
+      <svg class="dates__flower dates__flower--tl" viewBox="0 0 64 64" aria-hidden="true">
+        <defs><radialGradient id="petal" gradientUnits="userSpaceOnUse" cx="32" cy="32" r="29"><stop offset="0" stop-color="#f2a30f"/><stop offset=".45" stop-color="#ffd02e"/><stop offset="1" stop-color="#ffe562"/></radialGradient></defs>
+        <g id="flower"><path transform="rotate(0 32 32)" d="M32 33C21 27 19 9 32 4c13 5 11 23 0 29z" fill="url(#petal)" stroke="#eda911" stroke-width=".8"/><path transform="rotate(72 32 32)" d="M32 33C21 27 19 9 32 4c13 5 11 23 0 29z" fill="url(#petal)" stroke="#eda911" stroke-width=".8"/><path transform="rotate(144 32 32)" d="M32 33C21 27 19 9 32 4c13 5 11 23 0 29z" fill="url(#petal)" stroke="#eda911" stroke-width=".8"/><path transform="rotate(216 32 32)" d="M32 33C21 27 19 9 32 4c13 5 11 23 0 29z" fill="url(#petal)" stroke="#eda911" stroke-width=".8"/><path transform="rotate(288 32 32)" d="M32 33C21 27 19 9 32 4c13 5 11 23 0 29z" fill="url(#petal)" stroke="#eda911" stroke-width=".8"/><g stroke="#c9750a" stroke-width="1.2" stroke-linecap="round"><path d="M32 32v-9M32 32l8.500-3M32 32l5.500 7.500M32 32l-5.500 7.500M32 32l-8.500-3"/></g><circle cx="32" cy="32" r="3.400" fill="#d9820c"/></g>
+      </svg>
+      <ul class="dates__list">
+        <li><span>Tham gia thử thách</span><b>26/12/2026 – 22/01/2027</b></li>
+        <li><span>Chốt tương tác</span><b>01/02/2027</b></li>
+        <li><span>Công bố kết quả</span><b>02/02/2027</b></li>
+      </ul>
+      <svg class="dates__flower dates__flower--br" viewBox="0 0 64 64" aria-hidden="true"><use href="#flower"/></svg>
+    </section>
+
     <!-- Video KOL + kênh Simplus + đối tác -->
     <div class="extras">
       <div class="extras__video">
@@ -154,7 +169,7 @@
           <div class="partners__list">
             <a class="partner" href="https://www.facebook.com/CoupleTX" target="_blank" rel="noopener">
               <img src="doitac-coupletx.jpg" alt="" width="64" height="64">
-              <span><b>CoupleTX</b><small>Xem thêm tại Fanpage</small></span>
+              <span><b>Couple TX</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
             </a>
             <a class="partner" href="https://www.facebook.com/KUME.vn" target="_blank" rel="noopener">
@@ -164,7 +179,7 @@
             </a>
             <a class="partner" href="https://www.facebook.com/nfc.com.vn" target="_blank" rel="noopener">
               <img src="doitac-ikiro.jpg" alt="" width="64" height="64">
-              <span><b>ikiro</b><small>Xem thêm tại Fanpage</small></span>
+              <span><b>IKIRO</b><small>Xem thêm tại Fanpage</small></span>
               <span class="partner__go" aria-hidden="true">→</span>
             </a>
           </div>
