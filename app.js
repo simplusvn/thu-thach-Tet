@@ -569,6 +569,20 @@ async function copyText(text) {
     ta.remove(); return ok;
   }
 }
+/* Chép 2 hashtag NGAY trong lượt bấm, trước khi mở Facebook/Instagram/TikTok:
+   mở ứng dụng khác xong thì trình duyệt không cho chép nữa. */
+function copyHashtags() {
+  const back = document.activeElement;
+  const ta = document.createElement("textarea");
+  ta.value = CONFIG.hashtags + " "; ta.readOnly = true;
+  ta.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+  document.body.appendChild(ta);
+  ta.focus({ preventScroll: true }); ta.setSelectionRange(0, ta.value.length);
+  let ok = false; try { ok = document.execCommand("copy"); } catch {}
+  ta.remove();
+  if (back && back.focus) back.focus({ preventScroll: true });
+  return ok ? Promise.resolve(true) : copyText(CONFIG.hashtags + " ");
+}
 async function getShareBlob(kind) {
   const src = SHARE.poster(kind, state.wonProduct);
   const r = await fetch(src);
@@ -583,8 +597,8 @@ function download(blob, filename) {
 }
 const fileName = (kind) => (kind === 'correct' ? 'simplus-tet-ket-qua.jpg' : 'simplus-tet-thu-lai.jpg');
 
-/* Facebook chỉ cho điền sẵn đúng 1 hashtag → tự điền #SimplusYoungTet.
-   Người chơi tự viết caption, hashtag và tag Simplus. */
+/* Link chia sẻ có gửi kèm #SimplusYoungTet, nhưng Facebook KHÔNG đảm bảo điền sẵn (nhất là trên điện thoại,
+   khi chưa có Facebook App ID ở config.js). Vì vậy web luôn chép sẵn 2 hashtag để người chơi dán vào bài. */
 const FB_AUTO_HASHTAG = '#SimplusYoungTet';
 function facebookShareUrl(kind) {
   const href = encodeURIComponent(SHARE.abs(SHARE.page(SHARE.slug(kind, state.wonProduct))));
@@ -629,7 +643,8 @@ async function shareFacebook(kind) {
       ? window.open(url, '_blank')
       : window.open(url, 'fb-share', `width=${w},height=${h},left=${(screen.width - w) / 2},top=${(screen.height - h) / 2}`);
     if (!win) location.href = url; // trình duyệt chặn cửa sổ mới → mở ngay trong tab này
-    $('#fb-step-img').innerHTML = 'Facebook đã mở sẵn bài đăng có <b>ảnh kết quả</b> và hashtag #SimplusYoungTet.';
+    $('#fb-step-img').innerHTML = 'Facebook đã mở sẵn bài đăng có <b>ảnh kết quả</b>.';
+    $('#fb-step-caption-tags').innerHTML = (isMobile ? 'Nhấn giữ ô nội dung và chọn <b>Dán</b>' : 'Bấm vào ô nội dung và nhấn <b>Ctrl+V</b>') + ' để thêm ' + CONFIG.hashtags.split(' ').map((h) => `<span class="tag">${h}</span>`).join(' ') + '. ';
     $('#fb-popup-note').hidden = true;
     openSheet('sheet-fb');
     return;
@@ -683,8 +698,12 @@ function shareApp(kind, platform) {
 }
 
 $$('[data-share]').forEach((b) => b.addEventListener('click', () => {
+  copyHashtags();
   if (b.dataset.share === 'facebook') shareFacebook(b.dataset.kind); else shareApp(b.dataset.kind, b.dataset.share);
 }));
+$('#btn-copy-tags').addEventListener('click', async () => {
+  toast(await copyHashtags() ? 'Đã sao chép 2 hashtag. Dán vào bài viết của bạn nhé!' : `Chưa sao chép được, bạn nhập giúp: ${CONFIG.hashtags}`);
+});
 $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
   const kind = b.dataset.download;
   download(await getShareBlob(kind), fileName(kind));

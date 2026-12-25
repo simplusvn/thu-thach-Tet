@@ -579,6 +579,7 @@
               <li><b>TikTok:</b> Tag <b><a class="tag-link" href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener">@simplus.vn</a></b></li>
             </ul>
             <p class="share-tip"><b>Lưu ý:</b> Với kênh Instagram và TikTok, hình ảnh không tự liên kết khi bấm vào nút “Chia sẻ” bên dưới. Vui lòng bấm <b>“Tải ảnh kết quả”</b> bên dưới hình ảnh để lưu hình ảnh về máy.</p>
+            <p class="share-tip share-tip--tag">Khi bấm nút chia sẻ, 2 hashtag được <b>sao chép sẵn</b>. Bạn chỉ cần <b>Dán</b> vào ô nội dung bài viết.</p>
             <div class="share-row">
               <button class="btn btn--fb" data-share="facebook" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
               <button class="btn btn--ig" data-share="instagram" data-kind="correct"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Chia sẻ lên Instagram</button>
@@ -626,6 +627,7 @@
         <p class="lead-sm">Chia sẻ hình ảnh lên kênh cá nhân để có cơ hội thử lại lần nữa nhé!</p>
         <p>Đăng ảnh ở chế độ Công khai trên Facebook/Instagram/TikTok kèm <span class="tag">#SimplusYoungTet</span> <span class="tag">#SimplusTetTre</span> và tag <b><a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a></b> (Facebook), <b><a class="tag-link" href="https://www.instagram.com/simplusvietnam/" target="_blank" rel="noopener">@simplusvietnam</a></b> (Instagram) hoặc <a href="https://www.tiktok.com/@simplus.vn" target="_blank" rel="noopener"><b>@simplus.vn</b></a> (TikTok).</p>
         <p class="share-tip"><b>Lưu ý:</b> Với kênh Instagram và TikTok, hình ảnh không tự liên kết khi bấm vào nút “Chia sẻ” bên dưới. Vui lòng bấm <b>“Tải ảnh kết quả”</b> bên dưới hình ảnh để lưu hình ảnh về máy.</p>
+        <p class="share-tip share-tip--tag">Khi bấm nút chia sẻ, 2 hashtag được <b>sao chép sẵn</b>. Bạn chỉ cần <b>Dán</b> vào ô nội dung bài viết.</p>
         <div class="share-row">
           <button class="btn btn--fb" data-share="facebook" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 8h3V4h-3c-2.8 0-4 1.8-4 4.3V10H7v4h3v8h4v-8h3l1-4h-4V8.5c0-.3.2-.5.5-.5z"/></svg>Chia sẻ lên Facebook</button>
           <button class="btn btn--ig" data-share="instagram" data-kind="wrong"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg>Chia sẻ lên Instagram</button>
@@ -650,10 +652,11 @@
     <h2 class="modal__title" id="fb-title">Hoàn tất bài đăng trên Facebook</h2>
     <ol class="sheet-steps">
       <li id="fb-step-img">Ảnh kết quả đã được sao chép. Bấm vào ô nội dung trong cửa sổ Facebook và nhấn <b>Ctrl+V</b> để dán ảnh vào bài.</li>
-      <li id="fb-step-caption">Viết caption và hashtag của riêng bạn, nhớ tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>.</li>
+      <li id="fb-step-caption"><span id="fb-step-caption-tags"></span>Viết caption của riêng bạn kèm đủ 2 hashtag, nhớ tag <a class="tag-link" href="https://www.facebook.com/simplusvn.official" target="_blank" rel="noopener">@Simplus_VN</a>.</li>
       <li>Đổi quyền riêng tư (nút <b>Chỉ mình tôi / Bạn bè</b> dưới tên bạn) thành <b>Công khai</b>, rồi bấm <b>Đăng</b>.</li>
     </ol>
     <div class="sheet-actions">
+      <button class="btn btn--ghost" type="button" id="btn-copy-tags">Sao chép hashtag</button>
       <button class="btn btn--primary" data-close>Tôi đã đăng xong</button>
     </div>
     <p class="fineprint" id="fb-popup-note">Không thấy cửa sổ Facebook? Hãy cho phép trình duyệt mở cửa sổ bật lên (pop-up) rồi bấm chia sẻ lại.</p>
