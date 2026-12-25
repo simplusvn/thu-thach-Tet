@@ -545,9 +545,7 @@ function openClaim() {
 /* ---------- 9. CHIA SẺ ----------
    Facebook: mở hộp thoại chia sẻ của Facebook với link trang kết quả. Facebook tự
              hiện ảnh kết quả làm ảnh xem trước, người chơi chỉ cần bấm "Đăng".
-   Instagram: Instagram không cho website đăng bài. Trên điện thoại, mở bảng chia sẻ
-             của máy với ảnh đính kèm sẵn → chọn Instagram. Trên máy tính, hiện mã QR
-             để chuyển sang điện thoại.                                             */
+   Instagram, TikTok: xem ghi chú ở APPS bên dưới. */
 function captionFor(kind, platform) {
   const tag = platform === 'instagram' ? CONFIG.igTag : platform === 'tiktok' ? CONFIG.ttTag : CONFIG.fbTag;
   // Facebook đã tự điền #SimplusYoungTet → caption chỉ cần hashtag còn lại, tránh bị lặp
@@ -679,15 +677,56 @@ function prepareShareFile(kind) {
 }
 const canShareFile = (file) => !!(file && navigator.canShare && navigator.canShare({ files: [file] }));
 
-/* Instagram & TikTok: website không đăng bài thay được → bấm nút là mở thẳng Instagram/TikTok
-   (điện thoại: ứng dụng; máy tính: trang web), đồng thời lưu ảnh kết quả về máy để người chơi đăng. */
+/* Instagram & TikTok: website không tự đăng bài hay ghi ảnh vào album được, phải đi qua bảng chia sẻ của điện thoại.
+   Điện thoại: mở bảng chia sẻ kèm sẵn ảnh → chọn Instagram/TikTok, hoặc "Lưu hình ảnh" để ảnh vào album.
+     Bảng hướng dẫn (sheet-save) luôn mở sẵn phía sau: trình duyệt trong Zalo/Messenger không có bảng chia sẻ,
+     một số iPhone thiếu mục "Lưu hình ảnh" → người chơi nhấn giữ ảnh để lưu.
+   Máy tính: tải ảnh về máy và mở trang web của kênh. */
 const APPS = {
   instagram: { label: 'Instagram', url: 'https://www.instagram.com/', tag: () => CONFIG.igTag },
   tiktok:    { label: 'TikTok',    url: 'https://www.tiktok.com/',    tag: () => CONFIG.ttTag },
 };
+const isAndroid = /Android/i.test(navigator.userAgent);
+let sharing = false;
+/* Chỉ gửi ảnh, không kèm chữ: có chữ thì iPhone/Instagram có thể bỏ mất ảnh */
+function nativeShare(file) {
+  if (sharing) return;
+  sharing = true;
+  // Một số bản iOS không báo lại khi chọn "Lưu hình ảnh" → tự mở khoá để bấm lại được
+  setTimeout(() => { sharing = false; }, 1500);
+  navigator.share({ files: [file] }).catch(() => {}).finally(() => { sharing = false; });
+}
+function openSaveSheet(kind, app) {
+  const entry = prepareShareFile(kind);
+  const btn = $('#btn-save-share'), link = $('#save-open-app');
+  $('#save-title').textContent = app ? `Đăng ảnh lên ${app.label}` : 'Lưu ảnh kết quả';
+  $('#save-img').src = SHARE.poster(kind, state.wonProduct);
+  const steps = (file) => {
+    const can = canShareFile(file);
+    btn.hidden = !can;
+    btn.textContent = app ? 'Chia sẻ ảnh' : 'Lưu ảnh';
+    btn.onclick = () => nativeShare(file);
+    const hold = 'nhấn giữ ảnh bên dưới, chọn <b>Lưu vào Ảnh</b> (hoặc <b>Tải hình ảnh xuống</b>)';
+    const noShare = 'N' + hold.slice(1) + '. Nếu không lưu được, hãy mở website bằng <b>Safari</b> hoặc <b>Chrome</b>.';
+    $('#save-steps').innerHTML = app
+      ? (can ? `<li>Bấm <b>Chia sẻ ảnh</b> và chọn <b>${app.label}</b>, ảnh sẽ được đính kèm sẵn.</li><li>Không thấy ${app.label}? Hãy ${hold}, rồi bấm <b>Mở ${app.label}</b>.</li>`
+             : `<li>${noShare}</li><li>Bấm <b>Mở ${app.label}</b> và chọn ảnh vừa lưu.</li>`)
+        + `<li>Dán 2 hashtag đã sao chép sẵn, tag <b>${app.tag()}</b> và đăng ở chế độ <b>Công khai</b>.</li>`
+      : (can ? `<li>Bấm <b>Lưu ảnh</b> và chọn <b>Lưu hình ảnh</b>, ảnh sẽ vào album.</li><li>Không thấy mục này? Hãy ${hold}.</li>`
+             : `<li>${noShare}</li>`);
+  };
+  steps(entry.file);
+  if (!entry.file) entry.promise.then((f) => f && steps(f));
+  link.hidden = !app;
+  if (app) { link.href = app.url; link.textContent = 'Mở ' + app.label; }
+  openSheet('sheet-save');
+  // Bảng chia sẻ phải mở ngay trong lượt bấm, không chờ gì trước đó
+  if (canShareFile(entry.file)) nativeShare(entry.file);
+}
 function shareApp(kind, platform) {
   const app = APPS[platform];
   API.logAttempt({ participantId: state.participantId, attempt: state.attempt, shareClicked: platform });
+  if (isMobile) { openSaveSheet(kind, app); return; }
   const entry = prepareShareFile(kind);
   // Lưu ảnh trước (ảnh đã được chuẩn bị sẵn khi popup mở), rồi mở kênh ngay trong cùng lượt bấm
   if (entry.file) download(entry.file, fileName(kind));
@@ -706,6 +745,9 @@ $('#btn-copy-tags').addEventListener('click', async () => {
 });
 $$('[data-download]').forEach((b) => b.addEventListener('click', async () => {
   const kind = b.dataset.download;
+  // iPhone tải file thì ảnh nằm trong app Tệp, không vào album → dùng bảng chia sẻ ("Lưu hình ảnh")
+  const inApp = isMobile && !canShareFile(prepareShareFile(kind).file || new File([""], "a.jpg", { type: "image/jpeg" }));
+  if (isMobile && (!isAndroid || inApp)) { openSaveSheet(kind); return; }
   download(await getShareBlob(kind), fileName(kind));
 }));
 
