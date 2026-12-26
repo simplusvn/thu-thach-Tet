@@ -210,6 +210,13 @@ a { color: var(--blue-700); }
 }
 .extras__caption { max-width: 360px; margin: 0 auto 12px; text-align: center; font-weight: 800; font-size: min(18px, 4.6vw); line-height: 1.35; color: var(--blue-900); }
 .extras__side { display: grid; gap: 24px; }
+/* PC: tiêu đề video nằm riêng hàng trên, 2 khung bên phải bằng mép trên và mép dưới của khung video */
+@media (min-width: 901px) {
+  .extras:not(.no-video) { row-gap: 0; }
+  .extras:not(.no-video) .extras__video { display: contents; }
+  .extras:not(.no-video) .extras__caption, .extras:not(.no-video) .extras__video video { grid-column: 1; }
+  .extras:not(.no-video) .extras__side { grid-column: 2; grid-row: 2; align-self: stretch; }
+}
 .br-mobile { display: none; }
 @media (max-width: 720px) { .br-mobile { display: inline; } }
 .extras.no-video { grid-template-columns: repeat(2, minmax(0, 1fr)); }
