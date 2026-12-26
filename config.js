@@ -10,6 +10,9 @@ const CONFIG = {
   // (Không bắt buộc) Facebook App ID của Simplus. Có App ID thì cửa sổ chia sẻ
   // Facebook mở gọn hơn và tự điền sẵn hashtag.
   fbAppId: '',
+  // Mã đo lường Google Analytics 4 (dạng G-XXXXXXXXXX): GA > Quản trị > Luồng dữ liệu > Web > Mã đo lường.
+  // Để trống = không đo. Có mã thì GA đếm session theo link UTM.
+  gaId: 'G-FYC1W2YLTW',
   // URL Ứng dụng web Google Apps Script (lưu người tham gia vào Google Sheets, chặn trùng, chia quà theo ngày).
   // Để trống = chế độ demo, chỉ lưu tạm trên trình duyệt. Xem apps-script/HUONG-DAN.md
   apiUrl: 'https://script.google.com/macros/s/AKfycbyDbkbtP4jzqZtpD82zw6gpHpO5fj6h-h4py_aEVSHlrjvmSJhfSE2GpdNdqpr1ACiT/exec',

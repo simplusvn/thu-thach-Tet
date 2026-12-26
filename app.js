@@ -142,6 +142,18 @@ const store = {
 };
 if (new URLSearchParams(location.search).has('reset')) store.clear();
 
+/* Google Analytics 4: đếm session theo link UTM. Không gửi thông tin người chơi; không đo khi chạy thử trên localhost */
+if (/^G-[A-Z0-9]+$/.test(CONFIG.gaId) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
+  window.dataLayer = window.dataLayer || [];
+  window.gtag = function () { window.dataLayer.push(arguments); };
+  gtag('js', new Date());
+  gtag('config', CONFIG.gaId);
+  const ga = document.createElement('script');
+  ga.async = true;
+  ga.src = 'https://www.googletagmanager.com/gtag/js?id=' + CONFIG.gaId;
+  document.head.appendChild(ga);
+}
+
 // stage: 'new' → 'registered' → 'playing' → 'won'
 const state = Object.assign({ stage: 'new', participantId: null, tier: null, attempt: 0, activityId: null, seen: [], wonProduct: null }, store.get('state', {}));
 const save = () => store.set('state', state);
