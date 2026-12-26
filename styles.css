@@ -208,7 +208,7 @@ a { color: var(--blue-700); }
   display: block; width: 100%; max-width: 360px; margin: 0 auto; aspect-ratio: 9 / 16;
   background: var(--blue-900); border-radius: var(--radius-lg); box-shadow: var(--shadow); object-fit: cover;
 }
-.extras__caption { max-width: 360px; margin: 0 auto 12px; text-align: center; font-weight: 800; font-size: 18px; line-height: 1.35; color: var(--blue-900); }
+.extras__caption { max-width: 360px; margin: 0 auto 12px; text-align: center; font-weight: 800; font-size: min(18px, 4.6vw); line-height: 1.35; color: var(--blue-900); }
 .extras__side { display: grid; gap: 24px; }
 .br-mobile { display: none; }
 @media (max-width: 720px) { .br-mobile { display: inline; } }
