@@ -141,6 +141,15 @@ const store = {
   clear() { try { Object.keys(localStorage).filter((k) => k.startsWith('simplusTet.')).forEach((k) => localStorage.removeItem(k)); } catch {} },
 };
 if (new URLSearchParams(location.search).has('reset')) store.clear();
+/* Link rút gọn Threads đã đăng vẫn mang UTM "seeding" → đổi thành "threads" trước khi GA đọc địa chỉ trang */
+{
+  const u = new URL(location.href);
+  if ((u.searchParams.get('utm_source') || '').toLowerCase() === 'seeding') {
+    u.searchParams.set('utm_source', 'threads');
+    u.searchParams.set('utm_medium', 'threads');
+    history.replaceState(history.state, '', u);
+  }
+}
 
 /* Google Analytics 4: đếm session theo link UTM. Không gửi thông tin người chơi; không đo khi chạy thử trên localhost */
 if (/^G-[A-Z0-9]+$/.test(CONFIG.gaId) && !/^(localhost|127\.0\.0\.1)$/.test(location.hostname)) {
