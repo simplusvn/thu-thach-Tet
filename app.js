@@ -258,7 +258,10 @@ function showSoldOut() {
 
 /** Bấm tab 1 hoặc nút "Tham gia ngay": đưa người dùng tới đúng bước họ đang dở. */
 async function startJoin() {
-  if (state.stage === 'new' || state.stage === 'registered') {
+  // Người mới: luôn điền form trước, server xét số bạn bè rồi mới báo hết lượt (trừ khi đóng tay bằng CONFIG.closed).
+  // Người đã đăng ký: không còn gì để điền → hết quà trong ngày thì báo luôn.
+  if (CONFIG.closed && state.stage === 'new') { showSoldOut(); return; }
+  if (state.stage === 'registered') {
     if (Date.now() - openCheckAt > 60000) { openCheck = checkOpen(); openCheckAt = Date.now(); }
     if (!(await openCheck)) { showSoldOut(); return; }
   }
