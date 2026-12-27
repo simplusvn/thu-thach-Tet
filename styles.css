@@ -675,3 +675,8 @@ a { color: var(--blue-700); }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+/* Popup "Đã hết lượt tham gia nhận quà" */
+.modal__dialog--soldout { max-width: 460px; text-align: center; padding: 44px 28px 28px; }
+.modal__dialog--soldout p { text-wrap: balance; margin: 12px 0 24px; font-size: 18px; line-height: 1.5; }
+.modal__dialog--soldout .modal__title { padding: 12px 0 0; text-wrap: balance; }

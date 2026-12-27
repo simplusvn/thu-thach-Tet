@@ -2,6 +2,9 @@
    CẤU HÌNH CHIẾN DỊCH – sửa tại đây
    ========================================================= */
 const CONFIG = {
+  // true = TẠM ĐÓNG: bấm "Tham gia ngay" chỉ hiện thông báo hết lượt, không cho đăng ký / chơi mới.
+  // Người đã trúng quà vẫn xem được hướng dẫn nhận quà. Mở lại: đổi thành false.
+  closed: true,
   // Địa chỉ website khi đã có domain, ví dụ 'https://tet.simplus.vn'.
   // Facebook đọc ảnh xem trước từ địa chỉ này, nên phải là domain công khai.
   // Mặc định = thư mục đang chứa trang (chạy đúng cả khi website nằm ở đường dẫn con,

@@ -52,7 +52,7 @@ const API = {
     if (useServer()) {
       try {
         const res = await callServer('round', { participantId: state.participantId, seen, prev });
-        if (res && res.ok) return res;
+        if (res && (res.ok || res.code === 'SOLD_OUT')) return res;
       } catch (err) { /* mạng lỗi → xem bên dưới */ }
       return { ok: false };
     }
@@ -238,8 +238,30 @@ $$('[data-goto]').forEach((a) => a.addEventListener('click', (e) => {
   e.preventDefault(); closeModal(); showTab(a.dataset.goto); window.scrollTo({ top: 0 });
 }));
 
+/* Hết lượt: CONFIG.closed (đóng tay) hoặc server báo đã phát hết quà trong ngày.
+   Hỏi server ngay khi mở trang để lúc bấm nút không phải chờ. Không hỏi được → vẫn cho vào, server tự chặn ở bước sau. */
+async function checkOpen() {
+  if (CONFIG.closed) return false;
+  if (!useServer()) return true;
+  try {
+    const res = await Promise.race([fetch(CONFIG.apiUrl).then((r) => r.json()), new Promise((r) => setTimeout(r, 5000, {}))]);
+    return res.open !== false;
+  } catch (err) { return true; }
+}
+let openCheck = checkOpen(), openCheckAt = Date.now();
+function showSoldOut() {
+  // Đang chơi dở mà hết quà → lần sau quay lại chơi tiếp, không phải đăng ký lại
+  if (state.stage === 'playing') { state.stage = 'registered'; save(); renderStage(); }
+  if ($('#modal-soldout')) openModal('modal-soldout');
+  else toast('Đã hết lượt tham gia nhận quà. Bạn vui lòng truy cập vào ngày tiếp theo nhé', 8000);
+}
+
 /** Bấm tab 1 hoặc nút "Tham gia ngay": đưa người dùng tới đúng bước họ đang dở. */
-function startJoin() {
+async function startJoin() {
+  if (state.stage === 'new' || state.stage === 'registered') {
+    if (Date.now() - openCheckAt > 60000) { openCheck = checkOpen(); openCheckAt = Date.now(); }
+    if (!(await openCheck)) { showSoldOut(); return; }
+  }
   if (state.stage === 'new') openModal('modal-register');
   else if (state.stage === 'registered') openModal('modal-consent');
   else if (state.stage === 'playing') $('#game').scrollIntoView({ behavior: 'smooth', block: 'start' });
@@ -324,6 +346,7 @@ form.addEventListener('submit', async (e) => {
   btn.textContent = 'Đang gửi…';
   try {
     const res = await API.register(data);
+    if (res.code === 'SOLD_OUT') { showSoldOut(); return; }
     if (!res.ok) {
       errBox.textContent = {
         DUPLICATE: 'Thông tin này đã được sử dụng để tham gia. Mỗi người chỉ được tham gia một lần.',
@@ -393,6 +416,7 @@ async function pickActivity() {
     const res = await API.nextRound();
     const act = res.ok && ACTIVITIES.find((a) => a.id === Number(res.activityId));
     if (act) return act;
+    if (res.code === 'SOLD_OUT') return 'SOLD_OUT';
     await new Promise((r) => setTimeout(r, 1200 * (i + 1)));
   }
   return null;
@@ -469,6 +493,7 @@ function spinWheel(act) {
 
 async function newRound() {
   const act = await pickActivity();
+  if (act === 'SOLD_OUT') { showSoldOut(); return; }
   if (!act) {
     toast('Chưa kết nối được tới hệ thống. Vui lòng kiểm tra mạng rồi tải lại trang.', 8000);
     return;
@@ -503,6 +528,7 @@ $('#btn-answer').addEventListener('click', async () => {
     const btn = $('#btn-answer');
     btn.disabled = true;
     const res = await API.claim(act.id, selected);
+    if (res.code === 'SOLD_OUT') { showSoldOut(); return; }
     if (!res.ok) {
       btn.disabled = false;
       toast(res.code === 'NETWORK'
@@ -792,6 +818,7 @@ function init() {
     // Video chỉ tải khi bấm phát (preload="none"), nên hỏi trước xem file có trên hosting không
     fetch(kol.getAttribute('src'), { method: 'HEAD' }).then((r) => { if (!r.ok) hideVideo(); }).catch(() => {});
   }
+  if (CONFIG.closed && state.stage === 'playing') { state.stage = 'registered'; save(); }
   if (state.stage === 'playing') renderActivity();
   if (state.stage === 'won') fillProductText();
   renderStage();
