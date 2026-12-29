@@ -129,7 +129,7 @@ a { color: var(--blue-700); }
   .fw i:nth-child(3) { left: 91.6%; top: 33%; width: 8.2%; }
 }
 
-/* Dải sản phẩm trong khung "Quà cho tất cả người tham gia" (toạ độ % theo từng ảnh banner).
+/* Dải sản phẩm trong khung "Quà tặng thiết thực đón Tết" (toạ độ % theo từng ảnh banner).
    banner-lny-qua.webp (3742x350) = đúng 1 lượt sản phẩm cắt từ video banner, lặp ngang liền mạch. */
 .hero__prizes {
   position: absolute; left: 4.86%; top: 60.3%; width: 43.4%; height: 22.6%;   /* banner-tet-nen-mobile.webp 1800x900 */
